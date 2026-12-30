@@ -96,10 +96,10 @@ export const StartMenu: React.FC<MenuProps> = ({ onStart }) => {
             className="game-menu__avatar-thumb"
           />
           <div className="game-menu__stat-pills">
+            <span>🎮 VIGHNAHARTA Game</span>
             <span>₹10L+ AxoWeb*</span>
             <span>₹3L OpenAI Runner-Up</span>
-            <span>10 Shipped Systems</span>
-            <span>2.5K+ pip installs*</span>
+            <span>12 Shipped Builds</span>
           </div>
         </div>
 

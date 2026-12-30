@@ -15,7 +15,7 @@ export interface WorkProject {
   number: string;
   title: string;
   subtitle: string;
-  category: "AI_ML" | "DATA_ENGINE" | "AGENTS" | "VISION" | "FULL_STACK" | "SPACE";
+  category: "AI_ML" | "DATA_ENGINE" | "AGENTS" | "VISION" | "FULL_STACK" | "SPACE" | "GAMES";
   badge?: string;
   awardHighlight?: string;
   tags: string[];
@@ -523,6 +523,78 @@ export const FLAGSHIP_PROJECTS: WorkProject[] = [
     ],
     whatILearned: "Building software people pay for forces honest architecture: reliability and clear outcomes beat over-engineered abstractions.",
   },
+  {
+    id: "vighnaharta",
+    number: "11",
+    title: "VIGHNAHARTA",
+    subtitle: "The Obstacle Breaker — Traditional Indian Pixel-Art Arcade Game",
+    category: "GAMES",
+    badge: "PLAYABLE GAME · CONTEST ENTRY",
+    awardHighlight: "Ganesh Chaturthi Game Design Contest Entry",
+    image: "/images/vighnaharta_temple.jpg",
+    tags: ["HTML5 Canvas", "Vanilla JS", "Web Audio API", "Pixel Art", "Python", "Game Dev"],
+    status: "Playable Live on Vercel",
+    year: "2026",
+    summary:
+      "Traditional Indian devotional pixel-art arcade game built on HTML5 Canvas & Web Audio API — wield the spinning golden Parashu to protect 5 Sacred Diyas around the Mandala.",
+    githubUrl: "https://github.com/narain-karti/VIGHNAHARTA---Ganesha-Game",
+    liveUrl: "https://vighnaharta-ganesha-game.vercel.app",
+    problem:
+      "Most festival browser games rely on generic asset packs and silent loops rather than culturally rooted pixel art, responsive combat feel, and custom devotional soundscapes.",
+    whyItMatters:
+      "Combining custom Indian iconography with tight arcade loops demonstrates craft across gameplay physics, audio synthesis, sprites, and browser rendering without heavy game engines.",
+    contribution:
+      "Designed and engineered the 8-directional dynamic Ganesha sprite engine, spinning Parashu projectile combat, synthesized BGM, voice generation pipeline, and score leaderboard backend.",
+    insight:
+      "Pure HTML5 Canvas paired with procedural Web Audio synthesis keeps load time near-instant while preserving crisp pixel-art fidelity and tactile feedback.",
+    metrics: [
+      { label: "Live Build", value: "PLAYABLE", note: "vighnaharta-ganesha-game.vercel.app" },
+      { label: "Sprites", value: "8-Dir", note: "Dynamic Lord Ganesha animations" },
+      { label: "Engine", value: "Zero-Dep", note: "Pure HTML5 Canvas + Web Audio" },
+    ],
+    architectureSteps: [
+      { title: "8-Dir Sprite Renderer", desc: "Smoothly turns Lord Ganesha across 8 compass angles toward the player's target.", tech: "HTML5 Canvas" },
+      { title: "Parashu Combat Loop", desc: "Spinning golden battle axe projectiles, sacred seals & marigold petal cleansing.", tech: "Vanilla JS" },
+      { title: "Procedural Soundscape", desc: "Custom synthesized devotional BGM (`synthesize_bgm.py`) & generated voices.", tech: "Web Audio / Python" },
+      { title: "Leaderboard & Deploy", desc: "Fast Python server + Excel score persistence & Docker/Vercel hosting.", tech: "Python / Vercel" },
+    ],
+    whatILearned: "Game feel comes from responsive aim, crisp projectile trails, audio cues, and readable sanctum silhouettes — not sprawling frameworks.",
+  },
+  {
+    id: "gamified-portfolio",
+    number: "12",
+    title: "NARAIN.OS",
+    subtitle: "Interactive 2D RPG Studio Lab, N-Station 2 Vault & Retro OS Portfolio",
+    category: "GAMES",
+    badge: "PLAYING NOW · META GAME",
+    image: "/assets/start-bg.png",
+    tags: ["React 19", "TypeScript", "XState", "Pixel Art", "Tailwind v4", "Vite"],
+    status: "Live Interactive Experience",
+    year: "2026",
+    summary:
+      "This very portfolio — a walkable 2D pixel-art Chennai builder lab with 9 quest nodes, XP progression, custom sprite sheets, PS2 Memory Card vault, and multi-window retro OS.",
+    githubUrl: "https://github.com/narain-karti/Gamified-Portfolio",
+    problem:
+      "Static link-list portfolios fail to convey the personality, systems craft, and curiosity behind an engineer's builds.",
+    whyItMatters:
+      "Turning a portfolio into a playable world invites recruiters, founders, and engineers to actively explore projects, trophies, logs, and interactive demos.",
+    contribution:
+      "Customized sprites, pixel portraits, room layout, 9-node RPG quest tracker, N-Station 2 vault, Awards Hall, Dev Logs, Terminal, Hairline Lab, and NarainChat.",
+    insight:
+      "Pairing playful RPG exploration with direct mode-select shortcuts keeps the experience joyful without blocking recruiters who want quick access to projects or CV.",
+    metrics: [
+      { label: "Quest Nodes", value: "9 Nodes", note: "1,250 XP full lab completion" },
+      { label: "OS Apps", value: "18 Apps", note: "Terminal, Logs, Vault, Chat & more" },
+      { label: "Runtime Errors", value: "0", note: "Playwright verified across all modes" },
+    ],
+    architectureSteps: [
+      { title: "2D Studio Lab Engine", desc: "Grid-based movement, collision pathfinding & keyboard/click interactions.", tech: "React / XState" },
+      { title: "Custom Pixel Sprites", desc: "5× scaled character sheets & portraits crafted from Narain's real photos.", tech: "Python Pillow" },
+      { title: "N-Station 2 Vault", desc: "PS2-inspired swirling intro leading into a full project memory card browser.", tech: "CSS 3D / React" },
+      { title: "Windowed OS Shell", desc: "Draggable/resizable apps, CRT shader, Web Audio SFX & virtual filesystem.", tech: "TypeScript / Vite" },
+    ],
+    whatILearned: "Great gamification stays respectful of the visitor's time — rich depth if you explore, zero friction if you jump straight to projects or resume.",
+  },
 ];
 
 export const OTHER_REPOS = [
@@ -533,10 +605,34 @@ export const OTHER_REPOS = [
     tech: ["Playwright", "Python", "Motion Engine"],
   },
   {
+    name: "LimeCut Studio",
+    desc: "AI Text-to-Video Short Generator using Gemini 2.5 Flash storyboards, edge-tts captions, and FFmpeg/MoviePy MP4 rendering.",
+    url: "https://limecut-studio.onrender.com/",
+    tech: ["Gemini 2.5", "FastAPI", "React 19", "FFmpeg"],
+  },
+  {
+    name: "SmartSeas AI Website",
+    desc: "Multi-page maritime AI platform site with interactive case studies, workflows, and Framer Motion transitions.",
+    url: "https://smart-seas-ai-site.vercel.app",
+    tech: ["React 19", "TypeScript", "Tailwind v4"],
+  },
+  {
     name: "Eduvia Platform",
     desc: "Student innovation & hackathon cohort ecosystem — 55+ registrations in 4 days, pitch mentorship & Doomathon.",
     url: "https://eduvia-topaz.vercel.app",
     tech: ["Education", "Cohorts", "Mentorship"],
+  },
+  {
+    name: "GenAI Club Official Website",
+    desc: "Official site for the campus GenAI builders club hosting workshops, demos, and student projects.",
+    url: "https://genai-club-website.vercel.app",
+    tech: ["HTML", "Web", "Community"],
+  },
+  {
+    name: "yui-ai",
+    desc: "Deployed TypeScript AI web application hosted live on Vercel.",
+    url: "https://yui-ai-psi.vercel.app",
+    tech: ["TypeScript", "AI", "Vercel"],
   },
   {
     name: "KRED & Ozeno Fintech",
@@ -549,6 +645,12 @@ export const OTHER_REPOS = [
     desc: "Property management lead generation and qualification automation platform built in TypeScript.",
     url: "https://github.com/narain-karti/RETROD-PMS-LEAD-GEN",
     tech: ["TypeScript", "Automation", "CRM"],
+  },
+  {
+    name: "Expense Splitter (Android)",
+    desc: "Native Kotlin expense-splitting mobile application.",
+    url: "https://github.com/narain-karti/Expense-Splitter",
+    tech: ["Kotlin", "Android", "Mobile"],
   },
 ];
 

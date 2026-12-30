@@ -12,7 +12,8 @@ import { BLOG_POSTS } from '@/data/blogs';
 const HELP_TEXT = `Available commands:
   neofetch    System specs & Narain Karti snapshot
   whoami      Bio & dual degrees
-  projects    List all 10 flagship builds
+  projects    List all 12 flagship builds & games
+  games       Spotlight playable games & 3D sims
   datadoc     Show DATADOC PyPI details
   awards      National awards & academic honors
   experience  Ventures, internships & leadership
@@ -48,6 +49,17 @@ Status:    ${NARAIN_PROFILE.availability}`;
     return FLAGSHIP_PROJECTS.map(
       (p) => `${p.number}. ${p.title.padEnd(16)} [${p.metrics[0]?.value}] — ${p.subtitle}`
     ).join('\n');
+  }
+  if (cmd === 'games') {
+    return `Playable Games & Interactive 3D Simulations:
+• VIGHNAHARTA — The Obstacle Breaker (Indian Pixel-Art Arcade Game)
+  Play:   https://vighnaharta-ganesha-game.vercel.app
+  GitHub: https://github.com/narain-karti/VIGHNAHARTA---Ganesha-Game
+• NARAIN.OS — Gamified RPG & Retro OS Portfolio (You are here!)
+  GitHub: https://github.com/narain-karti/Gamified-Portfolio
+• Project K & Project-MELV — React Three Fiber 3D Traffic Digital Twins
+  GitHub: https://github.com/narain-karti/Project-K
+  GitHub: https://github.com/narain-karti/Project-MELV`;
   }
   if (cmd === 'datadoc') {
     return `DATADOC v0.6.1 — Polars-backed leakage-safe dataset engine
@@ -139,7 +151,7 @@ export const TerminalApp: React.FC = () => {
       </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, margin: '8px 0' }}>
-        {['projects', 'awards', 'experience', 'datadoc', 'stack', 'contact'].map((chip) => (
+        {['games', 'projects', 'awards', 'experience', 'datadoc', 'stack', 'contact'].map((chip) => (
           <button
             key={chip}
             type="button"

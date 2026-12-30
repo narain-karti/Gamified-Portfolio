@@ -2,8 +2,6 @@ import React, { useEffect, useState, Suspense } from 'react';
 import { OSProvider } from '@context/OSContext';
 import { ErrorBoundary } from '@/components/atoms/ErrorBoundary/ErrorBoundary';
 import { FileSystemProvider } from '@context/FileSystemContext';
-import { HelmetProvider } from 'react-helmet-async';
-import { SEO } from '@/components/atoms/SEO/SEO';
 import { LoadingSpinner } from '@/components/atoms/LoadingSpinner/LoadingSpinner';
 
 import { AppRegistry } from "@/data/AppRegistry"
@@ -86,37 +84,34 @@ const App: React.FC = () => {
   return (
     <FileSystemProvider>
       <LanguageProvider>
-        <HelmetProvider>
-          <AnnouncementProvider>
-            <SoundProvider>
-              <SettingsProvider>
-                <ErrorBoundary>
-                  <SEO />
-                  <OSProvider
-                    apps={AppRegistry}
-                    onReboot={() => setSystemState('boot')}
-                    onReturnToGame={handleReturnToGame}
-                  >
-                    <SkipNavigation onNavigate={handleSkipNavigation} currentMode={systemState} />
-                    <CRTEffectWrapper />
-                    <ReloadPrompt />
-                    <main>
-                      <Suspense fallback={<div className="app-loader"><LoadingSpinner /></div>}>
-                        {systemState === 'game' && <Game onLoginRequest={handleGameComplete} onVideoGameRequest={handleVideoGameRequest} />}
-                        {systemState === 'boot' && <BootScreen onComplete={handleBootComplete} />}
-                        {systemState === 'login' && <LoginScreen onLogin={handleLogin} onCancel={handleReturnToGame} />}
-                        {systemState === 'desktop' && <Desktop apps={AppRegistry} />}
-                        {systemState === 'videogame' && <VideoGame onBack={handleVideoGameBack} />}
-                        {systemState === 'paper' && <PaperScreen />}
-                        {systemState === 'shutdown_transition' && <ShutdownScreen onReboot={() => setSystemState('boot')} />}
-                      </Suspense>
-                    </main>
-                  </OSProvider>
-                </ErrorBoundary>
-              </SettingsProvider>
-            </SoundProvider>
-          </AnnouncementProvider>
-        </HelmetProvider>
+        <AnnouncementProvider>
+          <SoundProvider>
+            <SettingsProvider>
+              <ErrorBoundary>
+                <OSProvider
+                  apps={AppRegistry}
+                  onReboot={() => setSystemState('boot')}
+                  onReturnToGame={handleReturnToGame}
+                >
+                  <SkipNavigation onNavigate={handleSkipNavigation} currentMode={systemState} />
+                  <CRTEffectWrapper />
+                  <ReloadPrompt />
+                  <main>
+                    <Suspense fallback={<div className="app-loader"><LoadingSpinner /></div>}>
+                      {systemState === 'game' && <Game onLoginRequest={handleGameComplete} onVideoGameRequest={handleVideoGameRequest} />}
+                      {systemState === 'boot' && <BootScreen onComplete={handleBootComplete} />}
+                      {systemState === 'login' && <LoginScreen onLogin={handleLogin} onCancel={handleReturnToGame} />}
+                      {systemState === 'desktop' && <Desktop apps={AppRegistry} />}
+                      {systemState === 'videogame' && <VideoGame onBack={handleVideoGameBack} />}
+                      {systemState === 'paper' && <PaperScreen />}
+                      {systemState === 'shutdown_transition' && <ShutdownScreen onReboot={() => setSystemState('boot')} />}
+                    </Suspense>
+                  </main>
+                </OSProvider>
+              </ErrorBoundary>
+            </SettingsProvider>
+          </SoundProvider>
+        </AnnouncementProvider>
       </LanguageProvider>
     </FileSystemProvider>
   );

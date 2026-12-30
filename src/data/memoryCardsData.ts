@@ -22,6 +22,7 @@ export interface MemoryCardData {
 }
 
 const CATEGORY_COLORS: Record<WorkProject['category'], string> = {
+  GAMES: '#f59e0b',
   DATA_ENGINE: '#10b981',
   VISION: '#38bdf8',
   AGENTS: '#f59e0b',
@@ -30,14 +31,14 @@ const CATEGORY_COLORS: Record<WorkProject['category'], string> = {
   FULL_STACK: '#fb923c',
 };
 
-const flagshipCards: MemoryCardData[] = FLAGSHIP_PROJECTS.map((p) => ({
+const toCard = (p: WorkProject): MemoryCardData => ({
   id: p.id,
   baseId: p.id,
-  title: `${p.number} · ${p.title}`,
+  title: `${p.category === 'GAMES' ? '🎮 ' : ''}${p.title}`,
   size: p.metrics[0]?.value ?? p.year,
   image: p.image,
   color: CATEGORY_COLORS[p.category] ?? '#34d399',
-  type: 'data',
+  type: p.category === 'GAMES' ? 'game' : 'data',
   description: p.summary,
   tags: p.tags,
   github: p.githubUrl,
@@ -48,9 +49,13 @@ const flagshipCards: MemoryCardData[] = FLAGSHIP_PROJECTS.map((p) => ({
   badge: p.badge,
   year: p.year,
   status: p.status,
-}));
+});
 
-const repoCards: MemoryCardData[] = OTHER_REPOS.map((repo, idx) => ({
+// Put Game projects right at the front of the N-Station 2 Game Console Vault!
+const gameCards = FLAGSHIP_PROJECTS.filter((p) => p.category === 'GAMES').map(toCard);
+const otherFlagshipCards = FLAGSHIP_PROJECTS.filter((p) => p.category !== 'GAMES').map(toCard);
+
+const repoCards: MemoryCardData[] = OTHER_REPOS.slice(0, 6).map((repo, idx) => ({
   id: `repo-${idx}`,
   baseId: `repo-${idx}`,
   title: repo.name,
@@ -64,7 +69,7 @@ const repoCards: MemoryCardData[] = OTHER_REPOS.map((repo, idx) => ({
   linkToCode: repo.url,
   linkToPlay: repo.url,
   language: 'en',
-  status: 'Shipped Tool',
+  status: 'Shipped Build',
 }));
 
 const emptyCard: MemoryCardData = {
@@ -74,12 +79,12 @@ const emptyCard: MemoryCardData = {
   size: 'OPEN',
   color: '#334155',
   type: 'empty',
-  description: 'Working on an ambitious AI/systems idea? Reach Narain to fill this memory slot.',
-  tags: ['Collab', 'AI/ML', 'Research'],
+  description: 'Working on an ambitious AI/systems or game idea? Reach Narain to fill this memory slot.',
+  tags: ['Collab', 'Games', 'AI/ML'],
   language: 'en',
 };
 
-export const MEMORY_CARDS: MemoryCardData[] = [...flagshipCards, ...repoCards, emptyCard];
+export const MEMORY_CARDS: MemoryCardData[] = [...gameCards, ...otherFlagshipCards, ...repoCards, emptyCard];
 
 export const getMemoryCardImage = (card: MemoryCardData) => {
   return card.image ?? '/images/hardware_lab.jpg';

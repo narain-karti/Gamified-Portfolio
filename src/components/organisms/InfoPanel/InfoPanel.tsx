@@ -134,8 +134,9 @@ export const InfoPanel: React.FC<Props> = ({ selectedCard, isGenerating }) => {
                           window.open(project.liveUrl, '_blank');
                         }}
                         className="info-btn"
+                        style={selectedCard.type === 'game' ? { background: '#f59e0b', color: '#090d13', borderColor: '#fde68a' } : undefined}
                       >
-                        Live Site
+                        {selectedCard.type === 'game' ? '▶ Play Game' : 'Live Site'}
                       </button>
                     )}
                   </div>

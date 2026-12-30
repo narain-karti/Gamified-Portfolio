@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FLAGSHIP_PROJECTS, OTHER_REPOS, type WorkProject } from '@/data/portfolio-data';
 
-const CATEGORIES = ['ALL', 'AI_ML', 'DATA_ENGINE', 'AGENTS', 'VISION', 'FULL_STACK', 'SPACE'] as const;
+const CATEGORIES = ['ALL', 'GAMES', 'AI_ML', 'DATA_ENGINE', 'AGENTS', 'VISION', 'FULL_STACK', 'SPACE'] as const;
 
 export const ProjectsVault: React.FC = () => {
   const [selected, setSelected] = useState<WorkProject | null>(null);
@@ -28,9 +28,9 @@ export const ProjectsVault: React.FC = () => {
         <p style={{ color: '#6ee7b7', fontSize: '0.9rem', marginBottom: 12 }}>{selected.subtitle}</p>
 
         <img
-          src={selected.image}
+          src={selected.id === 'vighnaharta' ? '/images/vighnaharta_showcase.jpg' : selected.image}
           alt={selected.title}
-          style={{ width: '100%', maxHeight: 280, objectFit: 'cover', borderRadius: 8, marginBottom: 14, border: '1px solid #25333d' }}
+          style={{ width: '100%', maxHeight: 320, objectFit: selected.id === 'vighnaharta' ? 'contain' : 'cover', background: '#090d13', borderRadius: 8, marginBottom: 14, border: '1px solid #25333d' }}
         />
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8, marginBottom: 14 }}>
@@ -51,7 +51,9 @@ export const ProjectsVault: React.FC = () => {
             <a href={selected.pypiUrl} target="_blank" rel="noopener noreferrer" style={{ padding: '6px 12px', background: '#f59e0b', color: '#090d13', borderRadius: 6, fontWeight: 700, fontSize: '0.8rem', textDecoration: 'none' }}>PyPI ↗</a>
           )}
           {selected.liveUrl && (
-            <a href={selected.liveUrl} target="_blank" rel="noopener noreferrer" style={{ padding: '6px 12px', background: '#151c24', color: '#6ee7b7', border: '1px solid #6ee7b7', borderRadius: 6, fontWeight: 700, fontSize: '0.8rem', textDecoration: 'none' }}>Live Site ↗</a>
+            <a href={selected.liveUrl} target="_blank" rel="noopener noreferrer" style={{ padding: '6px 12px', background: selected.category === 'GAMES' ? '#f59e0b' : '#151c24', color: selected.category === 'GAMES' ? '#090d13' : '#6ee7b7', border: '1px solid #6ee7b7', borderRadius: 6, fontWeight: 700, fontSize: '0.8rem', textDecoration: 'none' }}>
+              {selected.category === 'GAMES' ? '▶ Play Live Game ↗' : 'Live Site ↗'}
+            </a>
           )}
           {selected.pressLinks?.map((pl) => (
             <a key={pl.url} href={pl.url} target="_blank" rel="noopener noreferrer" style={{ padding: '6px 12px', background: '#151c24', color: '#fbbf24', border: '1px solid #f59e0b', borderRadius: 6, fontSize: '0.78rem', textDecoration: 'none' }}>{pl.outlet} ↗</a>

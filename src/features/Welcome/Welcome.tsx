@@ -46,7 +46,7 @@ export const Welcome: React.FC = () => {
         {[
           { val: '₹10L+*', label: 'AxoWeb Revenue' },
           { val: '₹3,00,000', label: 'OpenAI Runner-Up' },
-          { val: '10 Builds', label: 'Flagship Systems' },
+          { val: '12 Builds', label: 'AI, Systems & Games' },
           { val: '2,500+*', label: 'datadoc-cli Installs' },
           { val: '9.2 CGPA', label: 'NIAT × IIT Madras' },
         ].map((s) => (
