@@ -353,6 +353,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         {gameStatus === 'start' && !showLevelSelection && (
           <div className="game-canvas__overlay game-canvas__overlay--start">
             <StartMenu
+              onNavigate={onNavigate}
               onStart={() => {
                 setShowLevelSelection(true);
                 onNavigate?.('/modes');
@@ -367,7 +368,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               onSelectGame={() => {
                 handleStartGame();
                 onNavigate?.('/lab');
-                setTimeout(() => setGameEventMessage(t('game_intro_welcome')), 400);
+                setTimeout(() => setGameEventMessage(t('game_intro_controls_fun')), 250);
               }}
               onSelectDesktop={onLoginRequest}
               onSelectVideoGame={onVideoGameRequest}

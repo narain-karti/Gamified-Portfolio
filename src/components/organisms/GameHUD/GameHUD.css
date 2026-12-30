@@ -69,6 +69,7 @@
 .game-hud__rank {
   color: #ecfdf5;
   letter-spacing: 0.04em;
+  font-family: var(--font-display);
 }
 
 .game-hud__xp-bar {

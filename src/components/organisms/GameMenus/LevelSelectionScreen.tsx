@@ -89,7 +89,7 @@ export const LevelSelectionScreen: React.FC<LevelSelectionScreenProps> = ({
           aria-label={t('level_select_videogame')}
         >
           <div className="level-selection__image" style={{ backgroundImage: `url(${videoGameImage})` }} />
-          <span className="level-selection__label">{t('level_select_videogame')}</span>
+          <span className="level-selection__label">Games &amp; Projects</span>
           <span className="level-selection__sub">VIGHNAHARTA + 11 Builds</span>
         </button>
 

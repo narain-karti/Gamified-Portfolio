@@ -50,9 +50,10 @@
 }
 
 .vault-topbar__brand {
-  font-size: 0.92rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: #fde047;
 }
 
@@ -185,7 +186,8 @@
 }
 
 .vault-preview__title-row h2 {
-  font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.7vw, 1.7rem);
   font-weight: 700;
   color: #ecfdf5;
 }
@@ -544,7 +546,8 @@
 }
 
 .vault-modal__head-text h2 {
-  font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.8vw, 1.8rem);
   font-weight: 700;
   color: #ecfdf5;
 }

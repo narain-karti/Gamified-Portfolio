@@ -3,7 +3,8 @@
 
 .videogame-screen {
 	@apply absolute inset-0 z-9999 [container-type:size] [perspective:40cqw];
-	@apply font-(--font-tiny) bg-(--dark-800) w-full h-[100dvh] fixed overflow-hidden pb-[env(safe-area-inset-bottom)];
+	@apply bg-(--dark-800) w-full h-[100dvh] fixed overflow-hidden pb-[env(safe-area-inset-bottom)];
+	font-family: var(--font-display);
 	image-rendering: pixelated;
 	image-rendering: crisp-edges;
 

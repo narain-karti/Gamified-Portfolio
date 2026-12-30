@@ -16,7 +16,9 @@ body {
   @apply text-(--dark-800) w-full h-full m-0 p-0 overflow-hidden touch-manipulation relative;
 
   font-size: 1rem;
-  font-family: var(--font-tiny);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   cursor: url('../assets/icons/cursor/cursor_pointer.png'), auto;
 }
 

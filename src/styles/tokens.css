@@ -36,7 +36,9 @@
   --surface-card: #151c24;
   --border-subtle: #25333d;
 
-  --font-tiny: "Pixelify Sans", "JetBrains Mono", monospace, sans-serif;
+  --font-display: "Pixelify Sans", "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-tiny: var(--font-sans);
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --text-xs: 0.75rem;

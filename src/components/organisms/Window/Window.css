@@ -39,6 +39,7 @@
 
 .window__title-text {
   @apply text-lg uppercase tracking-wider truncate mt-1;
+  font-family: var(--font-display);
 }
 
 .window__actions {
