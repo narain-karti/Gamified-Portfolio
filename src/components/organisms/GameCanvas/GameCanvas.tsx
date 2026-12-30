@@ -372,6 +372,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               }}
               onSelectDesktop={onLoginRequest}
               onSelectVideoGame={onVideoGameRequest}
+              onSelectArcade={() => {
+                playSfx('game_confirm');
+                onNavigate?.('/arcade');
+              }}
               onSelectCurriculum={() => {
                 playSfx('game_confirm');
                 if (onNavigate) onNavigate('/resume');

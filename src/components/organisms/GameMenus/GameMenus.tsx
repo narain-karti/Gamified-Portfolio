@@ -2,6 +2,9 @@ import React, { useEffect } from 'react';
 import { useSound } from '@/context/SoundContext';
 import { NARAIN_PROFILE } from '@/data/portfolio-data';
 import { PixelIcon } from '@atoms/PixelIcon/PixelIcon';
+import { MINI_GAMES } from '@/features/Arcade/arcadeData';
+import { useArcadeStats } from '@/features/Arcade/arcadeStore';
+import { MiniGameArt } from '@/features/Arcade/MiniGameArt';
 import './GameMenus.css';
 
 interface MenuProps {
@@ -38,6 +41,7 @@ const FEATURED_GAMES = [
 
 export const StartMenu: React.FC<MenuProps> = ({ onStart, onNavigate }) => {
   const { playSfx } = useSound();
+  const { state: arcade, summary } = useArcadeStats();
 
   useEffect(() => {
     playSfx('game_menu_in');
@@ -61,14 +65,15 @@ export const StartMenu: React.FC<MenuProps> = ({ onStart, onNavigate }) => {
             go('/');
           }}
         >
-          <img src="/favicon.svg" alt="" width={24} height={24} />
+          <img src="/favicon.svg" alt="" width={22} height={22} />
           <span>NARAIN<span>.OS</span></span>
         </a>
 
         <nav className="home-topbar__nav" aria-label="Quick navigation">
+          <button type="button" onClick={() => go('/arcade')}>Arcade</button>
           <button type="button" onClick={() => go('/vault')}>Projects</button>
           <button type="button" onClick={() => go('/awards')}>Awards</button>
-          <button type="button" onClick={() => go('/desktop')}>Desktop OS</button>
+          <button type="button" onClick={() => go('/desktop')}>OS</button>
           <button type="button" onClick={() => go('/resume')} className="is-accent">Resume</button>
         </nav>
       </header>
@@ -111,28 +116,35 @@ export const StartMenu: React.FC<MenuProps> = ({ onStart, onNavigate }) => {
             </button>
             <button
               type="button"
-              onClick={() => go('/vault')}
+              onClick={() => go('/arcade')}
               className="home-btn home-btn--secondary"
             >
-              <PixelIcon name="gamepad" size={15} /> Games &amp; Projects (12)
+              <PixelIcon name="gamepad" size={15} /> Play 6 Mini-Games
+            </button>
+            <button
+              type="button"
+              onClick={() => go('/vault')}
+              className="home-btn home-btn--ghost"
+            >
+              Projects (12)
             </button>
             <button
               type="button"
               onClick={() => go('/desktop')}
               className="home-btn home-btn--ghost"
             >
-              <PixelIcon name="terminal" size={14} /> Open OS Desktop
+              <PixelIcon name="terminal" size={14} /> OS Desktop
             </button>
             <button
               type="button"
               onClick={() => go('/modes', onStart)}
               className="home-btn home-btn--ghost"
             >
-              All Modes
+              Modes
             </button>
           </div>
 
-          {/* Crisp Proof Metrics (readable geometric numbers!) */}
+          {/* Crisp Proof Metrics */}
           <div className="home-proof" aria-label="Key milestones">
             <span><strong>₹3,00,000</strong> OpenAI Buildathon Runner-Up</span>
             <span><strong>Winner</strong> Marinotex Hackathon &apos;26</span>
@@ -157,7 +169,7 @@ export const StartMenu: React.FC<MenuProps> = ({ onStart, onNavigate }) => {
           </div>
         </section>
 
-        {/* Featured Game Development Spotlight */}
+        {/* Flagship Game Development Projects */}
         <section className="home-section" aria-label="Featured game projects">
           <div className="home-section__head">
             <h2>
@@ -211,6 +223,82 @@ export const StartMenu: React.FC<MenuProps> = ({ onStart, onNavigate }) => {
                 </div>
               </article>
             ))}
+          </div>
+        </section>
+
+        {/* Pixel Arcade — 6 Playable Mini-Games + Live Overall Scoreboard Pointer */}
+        <section className="home-section" aria-label="Playable pixel mini-games">
+          <div className="home-section__head">
+            <h2>
+              <PixelIcon name="trophy" size={16} /> Playable Pixel Mini-Games (6)
+            </h2>
+            <button type="button" onClick={() => go('/arcade')}>Open Scoreboard →</button>
+          </div>
+
+          {/* Live Arcade Pointer Bar synced to localStorage */}
+          <div className="home-scoreboard-bar">
+            <div className="home-sb-item is-gold">
+              <small>OVERALL SCORE</small>
+              <strong>{summary.overallBestScore.toLocaleString()}</strong>
+            </div>
+            <div className="home-sb-item">
+              <small>DAILY STREAK</small>
+              <strong><PixelIcon name="bolt" size={12} /> {summary.dailyStreak}d</strong>
+            </div>
+            <div className="home-sb-item">
+              <small>RANK</small>
+              <strong style={{ color: summary.rank.current.color }}>{summary.rank.current.name}</strong>
+            </div>
+            <div className="home-sb-item">
+              <small>PLAYED / BOTS KO</small>
+              <strong>{summary.gamesPlayed}/6 · {summary.botsBeaten}/6</strong>
+            </div>
+            <button type="button" className="home-sb-cta" onClick={() => go('/arcade')}>
+              Scoreboard &amp; Badges ({summary.unlockedBadges}/12) →
+            </button>
+          </div>
+
+          <div className="home-arcade-grid">
+            {MINI_GAMES.map((g) => {
+              const rec = arcade.games[g.id];
+              const pct = Math.min(100, Math.round((rec.best / g.targetScore) * 100));
+              const beaten = rec.best >= g.targetScore;
+              return (
+                <article key={g.id} className={`home-mini-card ${beaten ? 'is-beaten' : ''}`}>
+                  <button
+                    type="button"
+                    className="home-mini-card__art"
+                    onClick={() => go(`/arcade/${g.id}`)}
+                    aria-label={`Play ${g.title}`}
+                  >
+                    <MiniGameArt id={g.id} />
+                    <span className="home-mini-card__genre" style={{ color: g.accent }}>{g.genre}</span>
+                    {beaten && <span className="home-mini-card__ko">BOT KO</span>}
+                  </button>
+                  <div className="home-mini-card__body">
+                    <div className="home-mini-card__title-row">
+                      <h3>{g.title}</h3>
+                      <span className="home-mini-card__pb">PB {rec.best}</span>
+                    </div>
+                    <p>{g.shortDesc}</p>
+                    <div className="home-mini-bar">
+                      <div style={{ width: `${pct}%`, background: beaten ? '#fde047' : g.accent }} />
+                    </div>
+                    <div className="home-mini-card__foot">
+                      <small>{g.hook}</small>
+                      <button
+                        type="button"
+                        className="home-mini-play"
+                        style={{ background: g.accent }}
+                        onClick={() => go(`/arcade/${g.id}`)}
+                      >
+                        <PixelIcon name="play" size={10} /> Play
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 

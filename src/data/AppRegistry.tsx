@@ -10,6 +10,7 @@ import iconTrophy from 'pixelarticons/svg/trophy.svg';
 import iconTerminal from 'pixelarticons/svg/command.svg';
 import iconBook from 'pixelarticons/svg/book-open.svg';
 import iconCode from 'pixelarticons/svg/code.svg';
+import iconGamepad from 'pixelarticons/svg/gamepad.svg';
 
 import internetExploreIcon from '@assets/icons/icon-internet-explorer.png';
 import folderFullIcon from '@assets/icons/icon-folder.png';
@@ -37,6 +38,7 @@ const DevLogs = lazy(() => import('@/features/DevLogs/DevLogs').then((m) => ({ d
 const TerminalApp = lazy(() => import('@/features/Terminal/Terminal').then((m) => ({ default: m.TerminalApp })));
 const HairlineLab = lazy(() => import('@/features/HairlineLab/HairlineLab').then((m) => ({ default: m.HairlineLab })));
 const ResumeHub = lazy(() => import('@/features/ResumeHub/ResumeHub').then((m) => ({ default: m.ResumeHub })));
+const ArcadeHub = lazy(() => import('@/features/Arcade/ArcadeHub').then((m) => ({ default: m.ArcadeHub })));
 
 import { APP_IDS } from './appIds';
 export { APP_IDS };
@@ -58,6 +60,15 @@ export const AppRegistry: AppDefinition[] = [
     icon: folderFullIcon,
     component: ProjectsVault,
     defaultSize: { width: 840, height: 600 },
+    system: true,
+    visibility: { desktop: true, programs: true },
+  },
+  {
+    id: APP_IDS.ARCADE,
+    title: 'Pixel Arcade',
+    icon: iconGamepad,
+    component: () => <ArcadeHub compact />,
+    defaultSize: { width: 860, height: 640 },
     system: true,
     visibility: { desktop: true, programs: true },
   },

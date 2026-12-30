@@ -6,6 +6,9 @@ import videoGameImage from '@/assets/images/game/videoGame2-Sheet.png';
 import curriculumImage from '@/assets/images/game/paper2-Sheet.png';
 import narainHeroImage from '@/assets/images/game/narain-hero-Sheet.png';
 
+import { PixelIcon } from '@atoms/PixelIcon/PixelIcon';
+import { MiniGameArt } from '@/features/Arcade/MiniGameArt';
+
 import './GameMenus.css';
 
 interface LevelSelectionScreenProps {
@@ -13,6 +16,7 @@ interface LevelSelectionScreenProps {
   onSelectDesktop: () => void;
   onSelectVideoGame: () => void;
   onSelectCurriculum: () => void;
+  onSelectArcade?: () => void;
 }
 
 export const LevelSelectionScreen: React.FC<LevelSelectionScreenProps> = ({
@@ -20,6 +24,7 @@ export const LevelSelectionScreen: React.FC<LevelSelectionScreenProps> = ({
   onSelectDesktop,
   onSelectVideoGame,
   onSelectCurriculum,
+  onSelectArcade,
 }) => {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -52,7 +57,7 @@ export const LevelSelectionScreen: React.FC<LevelSelectionScreenProps> = ({
         {t('level_select_title')}
       </h2>
 
-      <div className="level-selection__grid">
+      <div className="level-selection__grid level-selection__grid--five">
         <button
           ref={playButtonRef}
           className="level-selection__item level-selection__item--featured"
@@ -66,6 +71,25 @@ export const LevelSelectionScreen: React.FC<LevelSelectionScreenProps> = ({
           <span className="level-selection__label">{t('level_select_game')}</span>
           <span className="level-selection__sub">Explore Lab · 9 Quests</span>
         </button>
+
+        {onSelectArcade && (
+          <button
+            className="level-selection__item level-selection__item--arcade"
+            onClick={() => {
+              playSfx('game_confirm');
+              onSelectArcade();
+            }}
+            aria-label="Pixel Arcade"
+          >
+            <div className="level-selection__arcade-art">
+              <MiniGameArt id="token-dash" />
+            </div>
+            <span className="level-selection__label">
+              <PixelIcon name="gamepad" size={14} /> Pixel Arcade
+            </span>
+            <span className="level-selection__sub">6 Mini-Games · Scoreboard</span>
+          </button>
+        )}
 
         <button
           className="level-selection__item"

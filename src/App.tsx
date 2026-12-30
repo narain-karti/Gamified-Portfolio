@@ -22,6 +22,7 @@ const Game = React.lazy(() => import('@/components/pages/Game/Game').then((m) =>
 const PaperScreen = React.lazy(() => import('@/components/pages/PaperScreen/PaperScreen').then((m) => ({ default: m.PaperFold })));
 const AwardsHall = React.lazy(() => import('@/features/AwardsHall/AwardsHall').then((m) => ({ default: m.AwardsHall })));
 const DevLogs = React.lazy(() => import('@/features/DevLogs/DevLogs').then((m) => ({ default: m.DevLogs })));
+const ArcadeHub = React.lazy(() => import('@/features/Arcade/ArcadeHub').then((m) => ({ default: m.ArcadeHub })));
 
 const StandaloneShell: React.FC<{
   title: string;
@@ -56,6 +57,7 @@ const StandaloneShell: React.FC<{
       <nav style={{ display: 'flex', flexWrap: 'wrap', gap: 6, fontSize: '0.76rem' }}>
         {[
           { label: 'Home', path: '/' },
+          { label: 'Arcade', path: '/arcade' },
           { label: 'Lab', path: '/lab' },
           { label: 'Vault', path: '/vault' },
           { label: 'OS', path: '/desktop' },
@@ -173,6 +175,18 @@ const App: React.FC = () => {
                           <DevLogs
                             initialSlug={route.param}
                             onSelectSlug={(slug) => navigate(slug ? `/logs/${slug}` : '/logs')}
+                          />
+                        </StandaloneShell>
+                      )}
+                      {route.view === 'arcade' && (
+                        <StandaloneShell
+                          title={route.param ? `PIXEL ARCADE · /arcade/${route.param}` : 'PIXEL ARCADE · /arcade'}
+                          currentPath={route.path}
+                          onNavigate={navigate}
+                        >
+                          <ArcadeHub
+                            initialGameId={route.param}
+                            onSelectGame={(id) => navigate(id ? `/arcade/${id}` : '/arcade')}
                           />
                         </StandaloneShell>
                       )}

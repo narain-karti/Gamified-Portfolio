@@ -32,6 +32,8 @@ const SLUG_TO_APP: Record<string, string> = {
   welcome: APP_IDS.WELCOME,
   projects: APP_IDS.PROJECTS,
   vault: APP_IDS.PROJECTS,
+  arcade: APP_IDS.ARCADE,
+  games: APP_IDS.ARCADE,
   awards: APP_IDS.AWARDS,
   trophies: APP_IDS.AWARDS,
   logs: APP_IDS.LOGS,

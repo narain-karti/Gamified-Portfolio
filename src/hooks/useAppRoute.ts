@@ -10,7 +10,8 @@ export type RouteView =
   | 'vault'
   | 'resume'
   | 'awards'
-  | 'logs';
+  | 'logs'
+  | 'arcade';
 
 export interface ParsedRoute {
   view: RouteView;
@@ -43,6 +44,13 @@ export function parsePathname(pathname: string): ParsedRoute {
   if (clean.startsWith('/logs/') || clean.startsWith('/blog/')) {
     const slug = clean.split('/')[2];
     return { view: 'logs', param: decodeURIComponent(slug || ''), path: `/logs/${slug}` };
+  }
+  if (clean === '/arcade' || clean === '/games' || clean === '/minigames') {
+    return { view: 'arcade', path: '/arcade' };
+  }
+  if (clean.startsWith('/arcade/') || clean.startsWith('/games/')) {
+    const gameId = clean.split('/')[2];
+    return { view: 'arcade', param: decodeURIComponent(gameId || ''), path: `/arcade/${gameId}` };
   }
   return { view: 'start', path: '/' };
 }

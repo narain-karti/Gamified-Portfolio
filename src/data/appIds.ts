@@ -2,6 +2,7 @@ export const APP_IDS = {
     COMPUTER: 'computer',
     TRASH: 'recycle_bin',
     PROJECTS: 'projects',
+    ARCADE: 'arcade_hub',
     LOGS: 'eng_logs',
     AWARDS: 'awards_hall',
     TERMINAL: 'terminal',
