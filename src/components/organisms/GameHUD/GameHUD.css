@@ -1,0 +1,213 @@
+.game-hud {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 45;
+  gap: 10px;
+}
+
+.game-hud__player-panel {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 260px;
+}
+
+.game-hud__player-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: rgba(9, 13, 19, 0.9);
+  border: 2px solid rgba(110, 231, 183, 0.55);
+  border-radius: 8px;
+  text-align: left;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  transition: border-color 140ms ease;
+}
+
+.game-hud__player-card:hover {
+  border-color: #fde68a;
+}
+
+.game-hud__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.game-hud__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 155px;
+}
+
+.game-hud__name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.game-hud__lv {
+  color: #090d13;
+  background: #f59e0b;
+  padding: 0 5px;
+  border-radius: 3px;
+}
+
+.game-hud__rank {
+  color: #ecfdf5;
+  letter-spacing: 0.04em;
+}
+
+.game-hud__xp-bar {
+  width: 100%;
+  height: 6px;
+  background: #1e293b;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+.game-hud__xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #6ee7b7, #fde047);
+  transition: width 350ms ease;
+}
+
+.game-hud__stats-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.game-hud__toggle-hint {
+  color: #6ee7b7;
+}
+
+.game-hud__quest-drawer {
+  background: rgba(9, 13, 19, 0.95);
+  border: 2px solid rgba(110, 231, 183, 0.45);
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.game-hud__quest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #6ee7b7;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #1e293b;
+  margin-bottom: 4px;
+}
+
+.game-hud__reset-btn {
+  font-size: 10px;
+  color: #94a3b8;
+  background: transparent;
+  border: none;
+  text-decoration: underline;
+}
+
+.game-hud__quest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+}
+
+.game-hud__quest-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  font-size: 11px;
+  color: #e2e8f0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  text-align: left;
+}
+
+.game-hud__quest-item:hover {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(110, 231, 183, 0.35);
+}
+
+.game-hud__quest-item.is-done {
+  color: #6ee7b7;
+  opacity: 0.72;
+}
+
+.game-hud__quest-label {
+  flex: 1;
+}
+
+.game-hud__quest-xp {
+  font-size: 10px;
+  color: #fbbf24;
+}
+
+.game-hud__controls {
+  pointer-events: auto;
+  display: flex;
+  gap: 6px;
+}
+
+.game-hud__control-btn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 13, 19, 0.9);
+  border: 2px solid rgba(110, 231, 183, 0.5);
+  border-radius: 6px;
+  color: #ecfdf5;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+.game-hud__control-btn:hover {
+  transform: translateY(-2px);
+  border-color: #fde68a;
+}
+
+.game-hud__control-btn img,
+.game-hud__control-btn svg {
+  filter: brightness(0) invert(1);
+}
+
+.game-hud__control-btn.is-disabled {
+  opacity: 0.5;
+}
+
+@media (max-width: 640px) {
+  .game-hud__meta {
+    min-width: 112px;
+  }
+  .game-hud__avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .game-hud__control-btn {
+    width: 32px;
+    height: 32px;
+  }
+}

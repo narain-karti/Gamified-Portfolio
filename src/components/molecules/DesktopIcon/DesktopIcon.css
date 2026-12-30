@@ -1,0 +1,53 @@
+@import "../../../styles/globals.css";
+
+
+
+.desktop-icon {
+
+  @apply absolute top-0 left-0 w-25 flex flex-col items-center cursor-default z-10 p-[var(--space-1)] bg-transparent border-none touch-none outline-none;
+
+}
+
+.desktop-icon:focus-visible {
+  @apply outline-2 outline-dotted outline-(--gray-300) bg-blue-900/50;
+}
+
+.desktop-icon--selected {
+  @apply z-20;
+}
+
+
+.desktop-icon--dragging {
+  @apply opacity-70 z-[100];
+}
+
+.desktop-icon__img-wrapper {
+  @apply relative w-16 h-16 mb-[var(--space-1)];
+}
+
+.desktop-icon__img {
+  @apply w-full h-full object-contain transition-[filter] duration-150 ease-out;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+}
+
+.desktop-icon__img[src$=".svg"],
+.desktop-icon__img[src^="data:image/svg+xml"] {
+  filter: brightness(0) saturate(100%) invert(86%) sepia(24%) saturate(600%) hue-rotate(102deg) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.95));
+}
+
+.desktop-icon--selected .desktop-icon__img {
+  @apply grayscale brightness-110 contrast-125;
+}
+
+.desktop-icon__label {
+  @apply text-center max-w-full;
+}
+
+.desktop-icon__text {
+  @apply font-(--font-tiny) text-(--gray-300) text-base leading-tight px-[4px] border border-transparent line-clamp-2 overflow-hidden transition-colors duration-150 ease-out;
+  text-shadow: 0 1px 3px #000, 0 0 6px #000;
+}
+
+.desktop-icon--selected .desktop-icon__text {
+  @apply bg-(--dark-600) text-(--gray-300) border-[var(--border-thick)] border-dashed border-(--warm-300);
+}

@@ -1,0 +1,299 @@
+@import "tailwindcss";
+@import "../../../styles/globals.css";
+
+
+.game-canvas {
+  @apply relative flex h-screen w-screen items-center justify-center overflow-hidden bg-[var(--dark-800)];
+}
+
+.game-canvas__viewport {
+  @apply relative overflow-hidden outline-none z-2;
+  @apply transition-all duration-[var(--duration-slow)] ease-[var(--ease-in-out)];
+}
+
+.game-canvas__viewport:focus .game-canvas__focus-hint {
+  @apply translate-y-0 opacity-100;
+}
+
+.game-canvas__focus-hint {
+  @apply pointer-events-none absolute left-[var(--space-4)] top-[var(--space-4)] z-50 rounded border border-[var(--warm-100)] bg-[var(--dark-800)] px-[var(--space-3)] py-[var(--space-1)] font-bold text-[var(--text-xs)] text-[var(--warm-100)] -translate-y-2 opacity-0 transition-all duration-300;
+}
+
+
+.game-canvas__area {
+  @apply relative h-full w-full outline-none;
+  @apply touch-none bg-transparent transition-transform duration-[var(--duration-slow)] ease-[var(--ease-in-out)];
+}
+
+.game-canvas__grid {
+  @apply pointer-events-none absolute inset-0 opacity-0;
+}
+
+.game-canvas__floor-tile {
+  @apply pointer-events-none absolute object-fill;
+  image-rendering: pixelated;
+}
+
+
+.game-canvas__static-layer,
+.game-canvas__dynamic-layer {
+  @apply pointer-events-none absolute inset-0 h-full w-full;
+}
+
+.game-canvas__tile-layer-1 {
+  @apply z-1;
+}
+
+.game-canvas__tile-layer-2 {
+  @apply z-2;
+}
+
+.game-canvas__tile-layer-3 {
+  @apply z-3;
+}
+
+
+.game-canvas__path-dot {
+  @apply pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full;
+  @apply bg-[var(--warm-100)] w-5 h-5 z-5;
+}
+
+.game-canvas__hover-path {
+  @apply pointer-events-none absolute object-fill z-2;
+  image-rendering: pixelated;
+  background-color: color-mix(in srgb, var(--dark-600), transparent 50%);
+}
+
+.game-canvas__nearby-indicator {
+  @apply pointer-events-none absolute bg-[var(--dark-500)] z-15;
+}
+
+
+.game-canvas__player {
+  @apply absolute overflow-visible z-(--z-window) scale-120;
+  @apply transition-all duration-150 ease-linear;
+}
+
+.game-canvas__player-visual {
+  @apply absolute left-1/2 bottom-0 h-[150%] w-[150%] -translate-x-1/2 bg-no-repeat;
+  image-rendering: pixelated;
+  @apply bg-[size:400%_100%] bg-[position:0_0];
+  will-change: background-image, background-position;
+  @apply animate-[player-anim_0.6s_step-end_infinite];
+}
+
+@keyframes player-anim {
+  0% {
+    background-position: 0 0;
+  }
+
+  25% {
+    background-position: 33.3333% 0;
+  }
+
+  50% {
+    background-position: 66.6666% 0;
+  }
+
+  75% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: 0 0;
+  }
+}
+
+
+.game-canvas__chat-indicator {
+  @apply pointer-events-none absolute left-1/2 h-[45px] w-[55px] -translate-x-1/2 bg-no-repeat bottom-[150%] mb-2.5 bg-[size:220px_45px] animate-[chat-anim_1s_steps(1)_infinite] z-(--z-overlay);
+  image-rendering: pixelated;
+}
+
+@keyframes chat-anim {
+  0% {
+    background-position: 0 0;
+  }
+
+  25% {
+    background-position: -55px 0;
+  }
+
+  50% {
+    background-position: -110px 0;
+  }
+
+  75% {
+    background-position: -165px 0;
+  }
+
+  100% {
+    background-position: 0 0;
+  }
+}
+
+
+.game-canvas__overlay {
+  @apply fixed inset-0 z-50 flex items-center justify-center;
+}
+
+.game-canvas__overlay--start {
+  background-color: color-mix(in srgb, var(--dark-800), transparent 40%);
+}
+
+.game-canvas__overlay--menu {
+  background-color: color-mix(in srgb, var(--dark-800), transparent 20%);
+}
+
+
+.game-canvas__sr-text {
+  @apply sr-only;
+}
+
+.game-canvas__xp-toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 95;
+  padding: 6px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #090d13;
+  background: linear-gradient(90deg, #6ee7b7, #fde047);
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+  pointer-events: none;
+  animation: toast-pop 2.4s ease forwards;
+}
+
+@keyframes toast-pop {
+  0% { opacity: 0; transform: translateX(-50%) translateY(8px) scale(0.9); }
+  12% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  82% { opacity: 1; transform: translateX(-50%) translateY(-4px) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-16px) scale(0.95); }
+}
+
+.game-canvas__modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(5, 8, 13, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+.game-canvas__modal-inner {
+  position: relative;
+  max-height: 92vh;
+  max-width: 96vw;
+  overflow: auto;
+}
+
+.game-canvas__modal-close {
+  position: sticky;
+  top: 8px;
+  float: right;
+  z-index: 95;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 2px solid #6ee7b7;
+  font-weight: 700;
+}
+
+.game-canvas__modal-window {
+  width: min(960px, 95vw);
+  height: min(86vh, 760px);
+  display: flex;
+  flex-direction: column;
+  background: #0f1419;
+  border: 3px solid #6ee7b7;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+}
+
+.game-canvas__modal-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #103e3c;
+  color: #ecfdf5;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-bottom: 2px solid #6ee7b7;
+}
+
+.game-canvas__modal-titlebar button {
+  padding: 2px 10px;
+  background: #090d13;
+  color: #f8fafc;
+  border: 1px solid #6ee7b7;
+  border-radius: 4px;
+}
+
+.game-canvas__modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.game-canvas__victory-banner {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 75;
+  width: min(640px, 92vw);
+  padding: 14px 18px;
+  background: rgba(9, 13, 19, 0.96);
+  border: 3px solid #f59e0b;
+  border-radius: 12px;
+  box-shadow: 0 12px 38px rgba(245, 158, 11, 0.25);
+  text-align: center;
+}
+
+.game-canvas__victory-title {
+  color: #fde047;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.game-canvas__victory-desc {
+  color: #e2e8f0;
+  font-size: 0.88rem;
+  margin-bottom: 12px;
+}
+
+.game-canvas__victory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.game-canvas__victory-btn {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 6px;
+  color: #e2e8f0;
+  background: #1e293b;
+  border: 1px solid #475569;
+  text-decoration: none;
+}
+
+.game-canvas__victory-btn.is-primary {
+  background: #34d399;
+  color: #090d13;
+  border-color: #d1fae5;
+}

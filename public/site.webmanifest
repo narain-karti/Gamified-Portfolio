@@ -1,0 +1,21 @@
+{
+  "name": "NARAIN.OS — Narain Karti Gamified Portfolio",
+  "short_name": "NARAIN.OS",
+  "description": "Interactive RPG builder lab, N-Station 2 Project Vault, National Trophy Hall, and retro OS desktop showcasing Narain Karti's AI/ML systems, ventures, awards, and engineering logs.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d13",
+  "theme_color": "#103e3c",
+  "icons": [
+    {
+      "src": "/images/favicon.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/images/favicon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
