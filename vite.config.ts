@@ -37,23 +37,6 @@ export default defineConfig({
   },
   build: {
     cssCodeSplit: true,
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-dom')) {
-              return 'vendor';
-            }
-            if (id.includes('i18next')) {
-              return 'i18n';
-            }
-          }
-          if (id.includes('/pages/Game') || id.includes('/organisms/GameCanvas') || id.includes('/organisms/GameHUD')) {
-            return 'game';
-          }
-        },
-      },
-    },
   },
   test: {
     globals: true,
