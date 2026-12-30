@@ -3,6 +3,7 @@ import { CANVAS_WIDTH, CANVAS_HEIGHT, SPRITES } from '@/interfaces/constants';
 import { StartMenu } from '@organisms/GameMenus/GameMenus';
 import { LevelSelectionScreen } from '@organisms/GameMenus/LevelSelectionScreen';
 import { GameHUD } from '@organisms/GameHUD/GameHUD';
+import { PixelIcon } from '@atoms/PixelIcon/PixelIcon';
 import { useTranslation } from '@context/LanguageContext';
 import { useGameLogic } from '@/hooks/game/useGameLogic';
 import { NarrativeOverlay } from '@/components/molecules/NarrativeOverlay/NarrativeOverlay';
@@ -21,14 +22,21 @@ const AwardsHall = React.lazy(() => import('@features/AwardsHall/AwardsHall').th
 const DevLogsApp = React.lazy(() => import('@features/DevLogs/DevLogs').then((m) => ({ default: m.DevLogs })));
 
 interface GameCanvasProps {
+  routeView?: 'start' | 'modes' | 'lab';
+  onNavigate?: (path: string, replace?: boolean) => void;
   onLoginRequest: () => void;
   onVideoGameRequest: () => void;
 }
 
-export const GameCanvas: React.FC<GameCanvasProps> = ({ onLoginRequest, onVideoGameRequest }) => {
+export const GameCanvas: React.FC<GameCanvasProps> = ({
+  routeView = 'start',
+  onNavigate,
+  onLoginRequest,
+  onVideoGameRequest,
+}) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
-  const [showLevelSelection, setShowLevelSelection] = React.useState(false);
+  const [showLevelSelection, setShowLevelSelection] = React.useState(routeView === 'modes');
   const [isPaperScreenOpen, setIsPaperScreenOpen] = React.useState(false);
   const [isAwardsOpen, setIsAwardsOpen] = React.useState(false);
   const [isLogsOpen, setIsLogsOpen] = React.useState(false);
@@ -36,6 +44,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ onLoginRequest, onVideoG
 
   const {
     gameStatus,
+    setGameStatus,
     player,
     facing,
     animationState,
@@ -49,6 +58,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ onLoginRequest, onVideoG
     resetQuests,
     triggerObjectEvent,
     a11yAnnouncement,
+    movePlayer,
     handleStartGame,
     handleReturnToMenu,
     handleCanvasInteraction,
@@ -58,6 +68,26 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ onLoginRequest, onVideoG
     setHoverPosNull,
     cursorType,
   } = useGameLogic();
+
+  // Keep GameCanvas state synchronized with URL route (/ vs /modes vs /lab)
+  React.useEffect(() => {
+    if (routeView === 'lab') {
+      setShowLevelSelection(false);
+      if (gameStatus !== 'playing') {
+        setGameStatus('playing');
+      }
+    } else if (routeView === 'modes') {
+      setShowLevelSelection(true);
+      if (gameStatus !== 'start') {
+        setGameStatus('start');
+      }
+    } else {
+      setShowLevelSelection(false);
+      if (gameStatus !== 'start') {
+        setGameStatus('start');
+      }
+    }
+  }, [routeView, gameStatus, setGameStatus]);
 
   const { playMusic, stopMusic, playSfx } = useSound();
 
@@ -322,7 +352,12 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ onLoginRequest, onVideoG
 
         {gameStatus === 'start' && !showLevelSelection && (
           <div className="game-canvas__overlay game-canvas__overlay--start">
-            <StartMenu onStart={() => setShowLevelSelection(true)} />
+            <StartMenu
+              onStart={() => {
+                setShowLevelSelection(true);
+                onNavigate?.('/modes');
+              }}
+            />
           </div>
         )}
 
@@ -331,13 +366,15 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ onLoginRequest, onVideoG
             <LevelSelectionScreen
               onSelectGame={() => {
                 handleStartGame();
+                onNavigate?.('/lab');
                 setTimeout(() => setGameEventMessage(t('game_intro_welcome')), 400);
               }}
               onSelectDesktop={onLoginRequest}
               onSelectVideoGame={onVideoGameRequest}
               onSelectCurriculum={() => {
                 playSfx('game_confirm');
-                setIsPaperScreenOpen(true);
+                if (onNavigate) onNavigate('/resume');
+                else setIsPaperScreenOpen(true);
               }}
             />
           </div>
@@ -360,7 +397,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ onLoginRequest, onVideoG
                 }}
                 aria-label="Close Resume"
               >
-                ✕
+                <PixelIcon name="close" size={14} />
               </button>
               <PaperFold />
             </div>
@@ -377,8 +414,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ onLoginRequest, onVideoG
           >
             <div className="game-canvas__modal-window" onClick={(e) => e.stopPropagation()}>
               <div className="game-canvas__modal-titlebar">
-                <span>🏆 HALL OF FAME — National Awards &amp; Photo Gallery</span>
-                <button onClick={() => setIsAwardsOpen(false)} aria-label="Close">✕</button>
+                <span><PixelIcon name="trophy" size={14} /> HALL OF FAME — National Awards &amp; Photo Gallery</span>
+                <button onClick={() => setIsAwardsOpen(false)} aria-label="Close"><PixelIcon name="close" size={12} /></button>
               </div>
               <div className="game-canvas__modal-body">
                 <Suspense fallback={<p style={{ padding: 20, color: '#a7f3d0' }}>Loading Trophy Hall...</p>}>
@@ -399,8 +436,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ onLoginRequest, onVideoG
           >
             <div className="game-canvas__modal-window" onClick={(e) => e.stopPropagation()}>
               <div className="game-canvas__modal-titlebar">
-                <span>📚 ENGINEERING LOGS — 10 Build Journals &amp; Field Notes</span>
-                <button onClick={() => setIsLogsOpen(false)} aria-label="Close">✕</button>
+                <span><PixelIcon name="book" size={14} /> ENGINEERING LOGS — 10 Build Journals &amp; Field Notes</span>
+                <button onClick={() => setIsLogsOpen(false)} aria-label="Close"><PixelIcon name="close" size={12} /></button>
               </div>
               <div className="game-canvas__modal-body">
                 <Suspense fallback={<p style={{ padding: 20, color: '#a7f3d0' }}>Loading Logs...</p>}>
@@ -413,12 +450,13 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ onLoginRequest, onVideoG
 
         {gameStatus === 'playing' && allSynced && !dismissedVictory && !gameEventMessage && !isAwardsOpen && !isLogsOpen && !isPaperScreenOpen && (
           <div className="game-canvas__victory-banner" role="dialog" aria-label="100% Lab Synced">
-            <div className="game-canvas__victory-title">★ 100% LAB SYNCED — ALL 9 NODES DISCOVERED!</div>
+            <div className="game-canvas__victory-title"><PixelIcon name="star" size={16} /> 100% LAB SYNCED — ALL 9 NODES DISCOVERED!</div>
             <p className="game-canvas__victory-desc">
               You unlocked Narain Karti’s entire Chennai builder lab. Open NARAIN.OS for Terminal &amp; Hairline rigs, or connect directly:
             </p>
             <div className="game-canvas__victory-actions">
               <a href={`mailto:${NARAIN_PROFILE.email}`} className="game-canvas__victory-btn is-primary">Email Narain</a>
+              <a href={NARAIN_PROFILE.instagram} target="_blank" rel="noopener noreferrer" className="game-canvas__victory-btn">Instagram</a>
               <a href="/Narain_Karti_Resume.pdf" download className="game-canvas__victory-btn">Resume PDF</a>
               <button onClick={onLoginRequest} className="game-canvas__victory-btn">Boot NARAIN.OS</button>
               <button onClick={() => setDismissedVictory(true)} className="game-canvas__victory-btn">Close</button>
@@ -450,8 +488,32 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({ onLoginRequest, onVideoG
               onReturnToMenu={() => {
                 handleReturnToMenu();
                 setShowLevelSelection(false);
+                onNavigate?.('/modes');
               }}
             />
+
+            {/* Touch D-Pad for mobile & tablet visitors */}
+            {!gameEventMessage && !isAwardsOpen && !isLogsOpen && !isPaperScreenOpen && (
+              <div className="game-canvas__touch-controls" aria-label="Touch controls">
+                <div className="game-canvas__dpad">
+                  <button type="button" onClick={() => movePlayer(0, -1)} aria-label="Move up">▲</button>
+                  <div className="game-canvas__dpad-mid">
+                    <button type="button" onClick={() => movePlayer(-1, 0)} aria-label="Move left">◀</button>
+                    <button type="button" onClick={() => movePlayer(1, 0)} aria-label="Move right">▶</button>
+                  </div>
+                  <button type="button" onClick={() => movePlayer(0, 1)} aria-label="Move down">▼</button>
+                </div>
+                {nearbyObject && nearbyObject.isInteractive !== false && (
+                  <button
+                    type="button"
+                    className="game-canvas__inspect-fab"
+                    onClick={() => triggerObjectEvent(nearbyObject.id)}
+                  >
+                    Inspect {nearbyObject.label || nearbyObject.id}
+                  </button>
+                )}
+              </div>
+            )}
           </>
         )}
       </div>

@@ -7,6 +7,8 @@ import logoGameWebP from '@assets/images/game/PortfolioWebXP.webp';
 import iconEmail from '@assets/icons/socials_email-Sheet.png';
 import iconGithub from '@assets/icons/socials_github-Sheet.png';
 import iconLinkedin from '@assets/icons/socials_linkedin-Sheet.png';
+import iconInstagram from '@assets/icons/socials_instagram-Sheet.png';
+import { PixelIcon } from '@atoms/PixelIcon/PixelIcon';
 import './GameMenus.css';
 
 interface MenuProps {
@@ -96,7 +98,7 @@ export const StartMenu: React.FC<MenuProps> = ({ onStart }) => {
             className="game-menu__avatar-thumb"
           />
           <div className="game-menu__stat-pills">
-            <span>🎮 VIGHNAHARTA Game</span>
+            <span><PixelIcon name="gamepad" size={13} /> VIGHNAHARTA Game</span>
             <span>₹10L+ AxoWeb*</span>
             <span>₹3L OpenAI Runner-Up</span>
             <span>12 Shipped Builds</span>
@@ -112,7 +114,7 @@ export const StartMenu: React.FC<MenuProps> = ({ onStart }) => {
           }}
           className="game-menu__start-btn game-menu__title-text"
         >
-          ▶ {t('start_prompt')}
+          <PixelIcon name="play" size={18} /> {t('start_prompt')}
         </button>
 
         <footer className="game-menu__footer">
@@ -151,6 +153,18 @@ export const StartMenu: React.FC<MenuProps> = ({ onStart }) => {
                 className="game-menu__social-link"
               >
                 <div className="game-menu__social-sprite" style={{ backgroundImage: `url(${iconGithub})` }} />
+              </a>
+            </li>
+            <li>
+              <a
+                href={NARAIN_PROFILE.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`Instagram (${NARAIN_PROFILE.instagramHandle})`}
+                aria-label={`Instagram ${NARAIN_PROFILE.instagramHandle}`}
+                className="game-menu__social-link"
+              >
+                <div className="game-menu__social-sprite" style={{ backgroundImage: `url(${iconInstagram})` }} />
               </a>
             </li>
           </ul>

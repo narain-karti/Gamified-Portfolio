@@ -297,3 +297,57 @@
   color: #090d13;
   border-color: #d1fae5;
 }
+
+.game-canvas__touch-controls {
+  display: none;
+  position: fixed;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 44;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.game-canvas__dpad {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.game-canvas__dpad-mid {
+  display: flex;
+  gap: 36px;
+}
+
+.game-canvas__dpad button {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: rgba(9, 13, 19, 0.85);
+  color: #6ee7b7;
+  border: 2px solid rgba(110, 231, 183, 0.55);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.game-canvas__inspect-fab {
+  pointer-events: auto;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #34d399;
+  color: #090d13;
+  border: 2px solid #ecfdf5;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .game-canvas__touch-controls {
+    display: flex;
+  }
+}

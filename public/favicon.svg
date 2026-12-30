@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <!-- Deep obsidian squircle base -->
+  <rect x="0" y="0" width="32" height="32" rx="7" fill="#090d13"/>
+  <!-- Glowing emerald inner frame -->
+  <rect x="2" y="2" width="28" height="28" rx="5" fill="#0d171c" stroke="#34d399" stroke-width="1.5"/>
+  <!-- Chunky pixel-art N emerald offset shadow -->
+  <path d="M9 9h4v14H9z M19 9h4v14h-4z M13 11h2v4h-2z M15 13h2v4h-2z M17 15h2v4h-2z" fill="#059669"/>
+  <!-- Chunky pixel-art N crisp off-white foreground -->
+  <path d="M8 8h4v14H8z M18 8h4v14h-4z M12 10h2v4h-2z M14 12h2v4h-2z M16 14h2v4h-2z" fill="#ecfdf5"/>
+  <!-- Terminal underscore pulse dot -->
+  <rect x="8" y="24" width="6" height="2" fill="#6ee7b7"/>
+  <!-- Signature warm amber spark dot top-right -->
+  <rect x="22" y="5" width="4" height="4" fill="#f59e0b"/>
+  <rect x="23" y="6" width="2" height="2" fill="#fde047"/>
+</svg>

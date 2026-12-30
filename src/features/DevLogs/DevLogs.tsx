@@ -1,9 +1,28 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BLOG_POSTS, type ProjectBlogPost } from '@/data/blogs';
+import { PixelIcon } from '@atoms/PixelIcon/PixelIcon';
 
-export const DevLogs: React.FC = () => {
-  const [selected, setSelected] = useState<ProjectBlogPost | null>(null);
+interface DevLogsProps {
+  initialSlug?: string;
+  onSelectSlug?: (slug: string | null) => void;
+}
+
+export const DevLogs: React.FC<DevLogsProps> = ({ initialSlug, onSelectSlug }) => {
+  const [selected, setSelected] = useState<ProjectBlogPost | null>(() =>
+    initialSlug ? BLOG_POSTS.find((p) => p.slug === initialSlug) ?? null : null
+  );
   const [category, setCategory] = useState<string>('ALL');
+
+  useEffect(() => {
+    if (!initialSlug) return;
+    const found = BLOG_POSTS.find((p) => p.slug === initialSlug);
+    if (found) setSelected(found);
+  }, [initialSlug]);
+
+  const choosePost = (post: ProjectBlogPost | null) => {
+    setSelected(post);
+    onSelectSlug?.(post ? post.slug : null);
+  };
 
   const categories = ['ALL', ...Array.from(new Set(BLOG_POSTS.map((p) => p.category)))];
   const visible = category === 'ALL' ? BLOG_POSTS : BLOG_POSTS.filter((p) => p.category === category);
@@ -13,7 +32,7 @@ export const DevLogs: React.FC = () => {
       <div style={{ padding: 18, background: '#0f1419', color: '#e2e8f0', minHeight: '100%', overflowY: 'auto' }}>
         <button
           type="button"
-          onClick={() => setSelected(null)}
+          onClick={() => choosePost(null)}
           style={{
             marginBottom: 14,
             padding: '5px 12px',
@@ -159,7 +178,9 @@ export const DevLogs: React.FC = () => {
 
   return (
     <div style={{ padding: 16, background: '#0f1419', color: '#e2e8f0', minHeight: '100%', overflowY: 'auto' }}>
-      <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#6ee7b7', marginBottom: 4 }}>📚 Engineering Logs ({BLOG_POSTS.length})</h2>
+      <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#6ee7b7', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 8 }}>
+        <PixelIcon name="book" size={18} /> Engineering Logs ({BLOG_POSTS.length})
+      </h2>
       <p style={{ fontSize: '0.82rem', color: '#94a3b8', marginBottom: 12 }}>Commit-history build journals, national hackathon stories &amp; technical teardowns.</p>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 14 }}>
@@ -188,7 +209,7 @@ export const DevLogs: React.FC = () => {
           <button
             key={post.slug}
             type="button"
-            onClick={() => setSelected(post)}
+            onClick={() => choosePost(post)}
             style={{
               background: '#151c24',
               border: '1px solid #25333d',

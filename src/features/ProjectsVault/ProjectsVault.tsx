@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FLAGSHIP_PROJECTS, OTHER_REPOS, type WorkProject } from '@/data/portfolio-data';
+import { PixelIcon } from '@atoms/PixelIcon/PixelIcon';
 
 const CATEGORIES = ['ALL', 'GAMES', 'AI_ML', 'DATA_ENGINE', 'AGENTS', 'VISION', 'FULL_STACK', 'SPACE'] as const;
 
@@ -52,7 +53,7 @@ export const ProjectsVault: React.FC = () => {
           )}
           {selected.liveUrl && (
             <a href={selected.liveUrl} target="_blank" rel="noopener noreferrer" style={{ padding: '6px 12px', background: selected.category === 'GAMES' ? '#f59e0b' : '#151c24', color: selected.category === 'GAMES' ? '#090d13' : '#6ee7b7', border: '1px solid #6ee7b7', borderRadius: 6, fontWeight: 700, fontSize: '0.8rem', textDecoration: 'none' }}>
-              {selected.category === 'GAMES' ? '▶ Play Live Game ↗' : 'Live Site ↗'}
+              {selected.category === 'GAMES' ? <><PixelIcon name="play" size={11} /> Play Live Game ↗</> : 'Live Site ↗'}
             </a>
           )}
           {selected.pressLinks?.map((pl) => (

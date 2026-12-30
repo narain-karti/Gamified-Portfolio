@@ -165,19 +165,22 @@ export const Window: React.FC<WindowProps> = ({ data }) => {
 
   const handleInteract = () => focusWindow(data.id);
 
-  const displayWidth = data.isMaximized ? '100%' : size.width;
-  const displayHeight = data.isMaximized
-    ? `calc(100vh - ${TASKBAR_HEIGHT}px)`
+  const isMobileViewport = typeof window !== 'undefined' && window.innerWidth <= 768;
+  const effectiveMaximized = data.isMaximized || isMobileViewport;
+
+  const displayWidth = effectiveMaximized ? '100%' : size.width;
+  const displayHeight = effectiveMaximized
+    ? `calc(100dvh - ${TASKBAR_HEIGHT}px)`
     : size.height;
 
   const baseStyle: React.CSSProperties = {
     zIndex: data.zIndex,
     width: displayWidth,
     height: displayHeight,
-    transform: data.isMaximized
+    transform: effectiveMaximized
       ? 'none'
       : `translate3d(${position.x}px, ${position.y}px, 0)`,
-    position: data.isMaximized ? 'fixed' : 'absolute',
+    position: effectiveMaximized ? 'fixed' : 'absolute',
     top: 0,
     left: 0,
     willChange: isDragging || isResizing ? 'transform, width, height' : 'auto',

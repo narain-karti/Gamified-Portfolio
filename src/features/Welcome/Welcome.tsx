@@ -3,6 +3,7 @@ import { useSound } from '@/context/SoundContext';
 import { useOS } from '@/context/OSContext';
 import { APP_IDS } from '@/data/appIds';
 import { NARAIN_PROFILE, BUILDER_PRINCIPLES, RESEARCH_DIRECTIONS } from '@/data/portfolio-data';
+import { PixelIcon, type PixelIconName } from '@atoms/PixelIcon/PixelIcon';
 import './Welcome.css';
 
 type Tab = 'overview' | 'story' | 'principles' | 'research';
@@ -90,23 +91,25 @@ export const Welcome: React.FC = () => {
             {NARAIN_PROFILE.positioningStatement}
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 8 }}>
-            {[
-              { id: APP_IDS.PROJECTS, label: '🚀 Projects Vault', sub: '10 flagship + 4 repos' },
-              { id: APP_IDS.AWARDS, label: '🏆 Awards Hall', sub: '5 wins + photo gallery' },
-              { id: APP_IDS.LOGS, label: '📚 Dev Logs', sub: '10 commit journals' },
-              { id: APP_IDS.TERMINAL, label: '>_ Terminal', sub: 'Try `neofetch`' },
-              { id: APP_IDS.EXPLORER, label: '🌐 NarainWeb', sub: 'Full profile & stack' },
-              { id: APP_IDS.HAIRLINE, label: '◈ Hairline Lab', sub: 'Isometric live rigs' },
-              { id: APP_IDS.MESSENGER, label: '💬 NarainChat', sub: 'Chat with Narain & K-Bot' },
-              { id: APP_IDS.RESUME, label: '📄 Resume Hub', sub: 'PDF download + PyPI' },
-            ].map((item) => (
+            {([
+              { id: APP_IDS.PROJECTS, icon: 'rocket', label: 'Projects Vault', sub: '12 builds & games' },
+              { id: APP_IDS.AWARDS, icon: 'trophy', label: 'Awards Hall', sub: '5 wins + photo gallery' },
+              { id: APP_IDS.LOGS, icon: 'book', label: 'Dev Logs', sub: '10 commit journals' },
+              { id: APP_IDS.TERMINAL, icon: 'terminal', label: 'Terminal', sub: 'Try `neofetch`' },
+              { id: APP_IDS.EXPLORER, icon: 'globe', label: 'NarainWeb', sub: 'Full profile & stack' },
+              { id: APP_IDS.HAIRLINE, icon: 'diamond', label: 'Hairline Lab', sub: 'Isometric live rigs' },
+              { id: APP_IDS.MESSENGER, icon: 'chat', label: 'NarainChat', sub: 'Chat with Narain & K-Bot' },
+              { id: APP_IDS.RESUME, icon: 'doc', label: 'Resume Hub', sub: 'PDF download + PyPI' },
+            ] as { id: string; icon: PixelIconName; label: string; sub: string }[]).map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => launch(item.id)}
-                style={{ background: '#151c24', border: '1px solid #25333d', borderRadius: 8, padding: '10px 12px', textAlign: 'left' }}
+                style={{ background: '#151c24', border: '1px solid #25333d', borderRadius: 8, padding: '10px 12px', textAlign: 'left', display: 'flex', flexDirection: 'column', gap: 3 }}
               >
-                <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.88rem' }}>{item.label}</div>
+                <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <PixelIcon name={item.icon} size={14} /> {item.label}
+                </div>
                 <div style={{ color: '#6ee7b7', fontSize: '0.72rem' }}>{item.sub}</div>
               </button>
             ))}

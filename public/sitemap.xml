@@ -3,25 +3,67 @@
   <url>
     <loc>https://narain-gamified-portfolio.vercel.app/</loc>
     <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://narain-gamified-portfolio.vercel.app/modes</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://narain-gamified-portfolio.vercel.app/lab</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://narain-gamified-portfolio.vercel.app/vault</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://narain-gamified-portfolio.vercel.app/vault/vighnaharta</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://narain-gamified-portfolio.vercel.app/vault/datadoc</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://narain-gamified-portfolio.vercel.app/vault/project-melv</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://narain-gamified-portfolio.vercel.app/vault/project-k</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://narain-gamified-portfolio.vercel.app/desktop</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://narain-gamified-portfolio.vercel.app/awards</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://narain-gamified-portfolio.vercel.app/logs</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://narain-gamified-portfolio.vercel.app/resume</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://narain-gamified-portfolio.vercel.app/Narain_Karti_Resume.pdf</loc>
     <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://narain-gamified-portfolio.vercel.app/hairline-terminal-rig.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://narain-gamified-portfolio.vercel.app/hairline-quorum-ring.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
 </urlset>

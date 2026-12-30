@@ -23,6 +23,7 @@ vi.mock('@/context/SoundContext', () => ({
 vi.mock('@/hooks/game/useGameLogic', () => ({
   useGameLogic: () => ({
     gameStatus: 'playing',
+    setGameStatus: vi.fn(),
     player: { position: { x: 0, y: 0 }, size: { x: 1, y: 1 } },
     facing: 'down',
     animationState: 'idle',
@@ -36,6 +37,7 @@ vi.mock('@/hooks/game/useGameLogic', () => ({
     resetQuests: vi.fn(),
     triggerObjectEvent: vi.fn(),
     a11yAnnouncement: '',
+    movePlayer: vi.fn(),
     handleStartGame: vi.fn(),
     handleReturnToMenu: vi.fn(),
     handleCanvasInteraction: vi.fn(),

@@ -114,6 +114,7 @@ export function PaperFold() {
               <p className="paper-contact-text">Email: <a href={`mailto:${NARAIN_PROFILE.email}`} className="paper-link">{NARAIN_PROFILE.email}</a></p>
               <p className="paper-contact-text">GitHub: <a href={NARAIN_PROFILE.github} className="paper-link" target="_blank" rel="noopener noreferrer">{NARAIN_PROFILE.github}</a></p>
               <p className="paper-contact-text">LinkedIn: <a href={NARAIN_PROFILE.linkedin} className="paper-link" target="_blank" rel="noopener noreferrer">{NARAIN_PROFILE.linkedin}</a></p>
+              <p className="paper-contact-text">Instagram: <a href={NARAIN_PROFILE.instagram} className="paper-link" target="_blank" rel="noopener noreferrer">{NARAIN_PROFILE.instagramHandle}</a></p>
               <p className="paper-contact-text">PyPI: <a href={NARAIN_PROFILE.pypi} className="paper-link" target="_blank" rel="noopener noreferrer">pip install datadoc-cli</a></p>
               <p className="paper-contact-text">AxoWeb: <a href={NARAIN_PROFILE.axowebUrl} className="paper-link" target="_blank" rel="noopener noreferrer">{NARAIN_PROFILE.axowebUrl}</a> · Eduvia: <a href={NARAIN_PROFILE.eduviaUrl} className="paper-link" target="_blank" rel="noopener noreferrer">{NARAIN_PROFILE.eduviaUrl}</a></p>
             </div>

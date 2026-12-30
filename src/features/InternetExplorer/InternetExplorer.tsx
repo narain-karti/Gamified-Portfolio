@@ -6,6 +6,7 @@ import {
   AWARDS,
   RESEARCH_DIRECTIONS,
 } from '@/data/portfolio-data';
+import { PixelIcon } from '@atoms/PixelIcon/PixelIcon';
 import './InternetExplorer.css';
 
 export const InternetExplorer = () => {
@@ -83,7 +84,11 @@ export const InternetExplorer = () => {
               <div key={t.name} style={{ background: '#151c24', border: '1px solid #25333d', borderRadius: 8, padding: 10 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.86rem', fontWeight: 700, color: '#f8fafc' }}>
                   <span>{t.name}</span>
-                  <span style={{ color: '#fbbf24' }}>{'★'.repeat(t.level)}</span>
+                  <span style={{ display: 'inline-flex', gap: 2 }}>
+                    {Array.from({ length: t.level }).map((_, i) => (
+                      <PixelIcon key={i} name="star" size={11} />
+                    ))}
+                  </span>
                 </div>
                 <div style={{ fontSize: '0.7rem', color: '#6ee7b7', margin: '2px 0' }}>{t.provenIn}</div>
                 <p style={{ fontSize: '0.74rem', color: '#94a3b8' }}>{t.description}</p>
@@ -143,6 +148,7 @@ export const InternetExplorer = () => {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, fontSize: '0.82rem' }}>
             <a href={NARAIN_PROFILE.github} target="_blank" rel="noopener noreferrer" style={{ color: '#6ee7b7' }}>GitHub ↗</a>
             <a href={NARAIN_PROFILE.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: '#6ee7b7' }}>LinkedIn ↗</a>
+            <a href={NARAIN_PROFILE.instagram} target="_blank" rel="noopener noreferrer" style={{ color: '#f9a8d4' }}>Instagram ({NARAIN_PROFILE.instagramHandle}) ↗</a>
             <a href={NARAIN_PROFILE.pypi} target="_blank" rel="noopener noreferrer" style={{ color: '#6ee7b7' }}>PyPI (datadoc-cli) ↗</a>
             <a href={NARAIN_PROFILE.axowebUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#6ee7b7' }}>AxoWeb ↗</a>
             <a href={NARAIN_PROFILE.eduviaUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#6ee7b7' }}>Eduvia ↗</a>

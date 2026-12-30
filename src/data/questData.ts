@@ -1,21 +1,23 @@
+import type { PixelIconName } from '@/components/atoms/PixelIcon/PixelIcon';
+
 export interface QuestNode {
   id: string;
   label: string;
   hint: string;
   xp: number;
-  icon: string;
+  icon: PixelIconName;
 }
 
 export const QUEST_NODES: QuestNode[] = [
-  { id: 'computer', label: 'NARAIN.OS PC', hint: 'Boot the workstation OS', xp: 200, icon: '💻' },
-  { id: 'videoGame', label: 'N-Station 2', hint: 'Open the 10-project Memory Vault', xp: 200, icon: '🎮' },
-  { id: 'trophy', label: 'Trophy Pedestal', hint: 'Inspect national awards & gallery', xp: 200, icon: '🏆' },
-  { id: 'logbook', label: 'Dev Log Shelf', hint: 'Read the 10 engineering build logs', xp: 150, icon: '📚' },
-  { id: 'backpack', label: 'Field Backpack', hint: 'Open Narain’s folded CV & PDF', xp: 150, icon: '🎒' },
-  { id: 'picture', label: 'Space Torus', hint: 'NASA Beyond Earth blueprint', xp: 100, icon: '🛸' },
-  { id: 'picture2', label: 'Dual-Degree Wall', hint: 'IIT Madras × NIAT foundations', xp: 100, icon: '🎓' },
-  { id: 'kbot', label: 'K-Bot Rover', hint: 'Ping the edge Jetson rover', xp: 100, icon: '🤖' },
-  { id: 'coffee', label: 'Filter Coffee', hint: 'Grab 2 AM Chennai fuel', xp: 50, icon: '☕' },
+  { id: 'computer', label: 'NARAIN.OS PC', hint: 'Boot the workstation OS', xp: 200, icon: 'pc' },
+  { id: 'videoGame', label: 'N-Station 2', hint: 'Open the 10-project Memory Vault', xp: 200, icon: 'gamepad' },
+  { id: 'trophy', label: 'Trophy Pedestal', hint: 'Inspect national awards & gallery', xp: 200, icon: 'trophy' },
+  { id: 'logbook', label: 'Dev Log Shelf', hint: 'Read the 10 engineering build logs', xp: 150, icon: 'book' },
+  { id: 'backpack', label: 'Field Backpack', hint: 'Open Narain’s folded CV & PDF', xp: 150, icon: 'backpack' },
+  { id: 'picture', label: 'Space Torus', hint: 'NASA Beyond Earth blueprint', xp: 100, icon: 'orbit' },
+  { id: 'picture2', label: 'Dual-Degree Wall', hint: 'IIT Madras × NIAT foundations', xp: 100, icon: 'grad' },
+  { id: 'kbot', label: 'K-Bot Rover', hint: 'Ping the edge Jetson rover', xp: 100, icon: 'bot' },
+  { id: 'coffee', label: 'Filter Coffee', hint: 'Grab 2 AM Chennai fuel', xp: 50, icon: 'coffee' },
 ];
 
 export const TOTAL_QUEST_XP = QUEST_NODES.reduce((sum, n) => sum + n.xp, 0);

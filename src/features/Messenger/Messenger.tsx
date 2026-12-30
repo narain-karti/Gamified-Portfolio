@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { NARAIN_PROFILE } from '@/data/portfolio-data';
+import { PixelIcon } from '@atoms/PixelIcon/PixelIcon';
 
 type Persona = 'narain' | 'kbot' | 'contrarian';
 
@@ -151,7 +152,7 @@ export const Messenger: React.FC = () => {
           onClick={() => send('Nudge!')}
           style={{ color: '#fbbf24', background: 'transparent', border: 'none', fontSize: '0.74rem', fontWeight: 700 }}
         >
-          ⚡ Nudge
+          <PixelIcon name="bolt" size={12} /> Nudge
         </button>
       </div>
 

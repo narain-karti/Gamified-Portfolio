@@ -70,10 +70,10 @@ GitHub:   https://github.com/narain-karti/DATADOC`;
   }
   if (cmd === 'awards') {
     return [
-      ...AWARDS.map((a) => `🏆 ${a.title} (${a.prize} · ${a.year})`),
+      ...AWARDS.map((a) => `[WIN] ${a.title} (${a.prize} · ${a.year})`),
       '',
       'Academic Honors:',
-      ...NARAIN_PROFILE.academicAchievements.map((x) => `  ★ ${x}`),
+      ...NARAIN_PROFILE.academicAchievements.map((x) => `  [*] ${x}`),
     ].join('\n');
   }
   if (cmd === 'experience') {
@@ -91,9 +91,10 @@ GitHub:   https://github.com/narain-karti/DATADOC`;
   if (cmd === 'contact' || cmd === 'links') {
     return `Email:    ${NARAIN_PROFILE.email}
 Phone:    ${NARAIN_PROFILE.phone}
-GitHub:   ${NARAIN_PROFILE.github}
-LinkedIn: ${NARAIN_PROFILE.linkedin}
-PyPI:     ${NARAIN_PROFILE.pypi}
+GitHub:    ${NARAIN_PROFILE.github}
+LinkedIn:  ${NARAIN_PROFILE.linkedin}
+Instagram: ${NARAIN_PROFILE.instagram} (${NARAIN_PROFILE.instagramHandle})
+PyPI:      ${NARAIN_PROFILE.pypi}
 AxoWeb:   ${NARAIN_PROFILE.axowebUrl}
 Eduvia:   ${NARAIN_PROFILE.eduviaUrl}`;
   }

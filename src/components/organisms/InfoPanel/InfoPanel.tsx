@@ -1,229 +1,287 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { createPortal } from 'react-dom';
 import type { MemoryCardData } from '@/data/memoryCardsData';
-import { useTranslation } from '@/context/LanguageContext';
 import { useSound } from '@/context/SoundContext';
-import './InfoPanel.css';
+import { PixelIcon } from '@atoms/PixelIcon/PixelIcon';
 
 interface Props {
   selectedCard: MemoryCardData;
   isGenerating: boolean;
+  onOpenDossier: (card: MemoryCardData) => void;
 }
 
-export const InfoPanel: React.FC<Props> = ({ selectedCard, isGenerating }) => {
-  const { t } = useTranslation();
+export const InfoPanel: React.FC<Props> = ({ selectedCard, isGenerating, onOpenDossier }) => {
   const { playSfx } = useSound();
-  const [showDossier, setShowDossier] = useState(false);
-
   const project = selectedCard.project;
+  const isGame = selectedCard.type === 'game';
 
   return (
-    <div className="info-panel">
-      <div className="info-panel__container">
-        <div className="info-panel__inner" style={{ gap: '1rem', flexWrap: 'wrap' }}>
-          <div className="info-panel__badge">
-            <span>{selectedCard.badge || t('mc_slot_1')}</span>
-          </div>
-
-          {isGenerating ? (
-            <div className="info-panel__loading">
-              <span className="info-panel__loading-text">{t('mc_accessing')}</span>
-              <div className="info-panel__loading-bar-wrapper">
-                <div className="info-panel__loading-bar"></div>
-              </div>
-            </div>
-          ) : selectedCard.type === 'empty' ? (
-            <div className="info-panel__empty">
-              <h1 className="info-panel__empty-title">{t('mc_empty_slot')}</h1>
-              <p className="info-panel__empty-desc" dangerouslySetInnerHTML={{ __html: t('mc_empty_desc') }} />
-            </div>
-          ) : (
-            <>
-              <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', alignItems: 'flex-start', width: '100%' }}>
-                {selectedCard.image && (
-                  <img
-                    src={selectedCard.image}
-                    alt={selectedCard.title}
-                    style={{
-                      width: 'clamp(150px, 24vw, 240px)',
-                      aspectRatio: '16 / 10',
-                      objectFit: 'cover',
-                      borderRadius: 6,
-                      border: `2px solid ${selectedCard.color}`,
-                      flexShrink: 0,
-                    }}
-                  />
-                )}
-
-                <div className="info-panel__game-info" style={{ flex: 1, minWidth: 220 }}>
-                  <h1 className="info-panel__title" style={{ color: '#ecfdf5' }}>
-                    {selectedCard.title}
-                  </h1>
-                  {project && (
-                    <p style={{ color: '#6ee7b7', fontSize: '0.9rem', marginBottom: 8 }}>{project.subtitle}</p>
-                  )}
-
-                  <div className="info-panel__details-grid">
-                    <span className="info-panel__label">{t('mc_tags')}:</span>
-                    <span>{selectedCard.tags?.join(' · ') || 'N/A'}</span>
-
-                    <span className="info-panel__label">KEY STAT:</span>
-                    <span style={{ color: '#fde047', fontWeight: 700 }}>{selectedCard.size}</span>
-
-                    <span className="info-panel__label">{t('mc_desc')}:</span>
-                    <span className="info-panel__value">{selectedCard.description}</span>
-                  </div>
-
-                  {project && (
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
-                      {project.metrics.map((m) => (
-                        <div
-                          key={m.label}
-                          style={{
-                            padding: '4px 10px',
-                            background: 'rgba(15, 23, 42, 0.8)',
-                            border: '1px solid rgba(110, 231, 183, 0.35)',
-                            borderRadius: 5,
-                            fontSize: '0.76rem',
-                          }}
-                        >
-                          <strong style={{ color: '#6ee7b7' }}>{m.value}</strong>{' '}
-                          <span style={{ color: '#cbd5e1' }}>{m.label}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className="info-panel__actions" style={{ marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                    {project && (
-                      <button
-                        onClick={() => {
-                          playSfx('ui_click_retro');
-                          setShowDossier(true);
-                        }}
-                        className="info-btn info-btn--primary"
-                      >
-                        {t('mc_play')}
-                      </button>
-                    )}
-                    {selectedCard.linkToCode && (
-                      <button
-                        onClick={() => {
-                          playSfx('ui_click_retro');
-                          window.open(selectedCard.linkToCode, '_blank');
-                        }}
-                        className="info-btn"
-                      >
-                        {t('mc_view_code')}
-                      </button>
-                    )}
-                    {project?.pypiUrl && (
-                      <button
-                        onClick={() => {
-                          playSfx('ui_click_retro');
-                          window.open(project.pypiUrl, '_blank');
-                        }}
-                        className="info-btn"
-                      >
-                        PyPI
-                      </button>
-                    )}
-                    {project?.liveUrl && (
-                      <button
-                        onClick={() => {
-                          playSfx('ui_click_retro');
-                          window.open(project.liveUrl, '_blank');
-                        }}
-                        className="info-btn"
-                        style={selectedCard.type === 'game' ? { background: '#f59e0b', color: '#090d13', borderColor: '#fde68a' } : undefined}
-                      >
-                        {selectedCard.type === 'game' ? '▶ Play Game' : 'Live Site'}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </>
-          )}
-        </div>
+    <section className="vault-preview" aria-label="Selected project preview">
+      <div className="vault-preview__badge" style={{ borderColor: selectedCard.color, color: isGame ? '#fde047' : '#a7f3d0' }}>
+        {selectedCard.badge || (isGame ? 'PLAYABLE GAME' : 'MEMORY BLOCK')}
       </div>
 
-      {/* Full Architecture Dossier Modal inside N-Station 2 */}
-      {showDossier && project && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 200,
-            background: 'rgba(5, 8, 13, 0.88)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: 16,
-          }}
-          onClick={() => setShowDossier(false)}
-        >
-          <div
-            style={{
-              width: 'min(820px, 95vw)',
-              maxHeight: '88vh',
-              overflow: 'auto',
-              background: '#0f1419',
-              border: '3px solid #6ee7b7',
-              borderRadius: 10,
-              padding: 20,
-              color: '#e2e8f0',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <h2 style={{ color: '#6ee7b7', fontSize: '1.35rem', fontWeight: 700 }}>
-                {project.number} · {project.title}
+      {isGenerating ? (
+        <div className="vault-preview__loading">
+          <span>READING SAVE BLOCK...</span>
+          <div className="vault-preview__loading-bar"><div /></div>
+        </div>
+      ) : selectedCard.type === 'empty' ? (
+        <div className="vault-preview__empty">
+          <h2>EMPTY SLOT — NEXT BUILD</h2>
+          <p>Got an ambitious AI, systems, or game idea? Reach Narain at <strong>studyusage2008@gmail.com</strong> to fill this slot.</p>
+        </div>
+      ) : (
+        <div className="vault-preview__body">
+          {selectedCard.image && (
+            <button
+              type="button"
+              onClick={() => project && onOpenDossier(selectedCard)}
+              className="vault-preview__media"
+              aria-label={`Inspect ${selectedCard.title}`}
+              style={{ borderColor: selectedCard.color }}
+            >
+              <img src={selectedCard.image} alt={selectedCard.title} />
+            </button>
+          )}
+
+          <div className="vault-preview__details">
+            <div className="vault-preview__title-row">
+              <h2>
+                {isGame && <PixelIcon name="gamepad" size={20} />} {selectedCard.title}
               </h2>
-              <button
-                onClick={() => setShowDossier(false)}
-                style={{ padding: '4px 12px', background: '#1e293b', color: '#fff', border: '1px solid #6ee7b7', borderRadius: 4 }}
-              >
-                Close ✕
-              </button>
+              <span className="vault-preview__stat">{selectedCard.size}</span>
             </div>
-            <p style={{ color: '#fde68a', fontSize: '0.88rem', marginBottom: 12 }}>{project.subtitle}</p>
-            <img
-              src={project.image}
-              alt={project.title}
-              style={{ width: '100%', maxHeight: 280, objectFit: 'cover', borderRadius: 8, marginBottom: 14, border: '1px solid #334155' }}
-            />
-            {project.pipCommand && (
-              <pre style={{ background: '#05080d', padding: '8px 12px', borderRadius: 6, color: '#6ee7b7', marginBottom: 12, fontFamily: 'var(--font-mono)' }}>
-                $ {project.pipCommand}
-              </pre>
+
+            {project && <p className="vault-preview__subtitle">{project.subtitle}</p>}
+
+            <p className="vault-preview__desc">{selectedCard.description}</p>
+
+            {selectedCard.tags && selectedCard.tags.length > 0 && (
+              <div className="vault-preview__tags">
+                {selectedCard.tags.slice(0, 6).map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
             )}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10, marginBottom: 14 }}>
-              <div style={{ background: '#151c24', padding: 12, borderRadius: 8, border: '1px solid #25333d' }}>
-                <strong style={{ color: '#f59e0b', fontSize: '0.78rem' }}>PROBLEM</strong>
-                <p style={{ fontSize: '0.86rem', marginTop: 4 }}>{project.problem}</p>
+
+            {project && (
+              <div className="vault-preview__metrics">
+                {project.metrics.map((m) => (
+                  <div key={m.label} className="vault-preview__metric">
+                    <strong>{m.value}</strong>
+                    <span>{m.label}</span>
+                  </div>
+                ))}
               </div>
-              <div style={{ background: '#151c24', padding: 12, borderRadius: 8, border: '1px solid #25333d' }}>
-                <strong style={{ color: '#6ee7b7', fontSize: '0.78rem' }}>KEY INSIGHT</strong>
-                <p style={{ fontSize: '0.86rem', marginTop: 4 }}>{project.insight}</p>
-              </div>
+            )}
+
+            <div className="vault-preview__actions">
+              {project && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    playSfx('ui_click_retro');
+                    onOpenDossier(selectedCard);
+                  }}
+                  className="vault-btn vault-btn--emerald"
+                >
+                  View Dossier
+                </button>
+              )}
+              {project?.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => playSfx('ui_click_retro')}
+                  className={`vault-btn ${isGame ? 'vault-btn--amber' : 'vault-btn--slate'}`}
+                >
+                  {isGame ? <><PixelIcon name="play" size={12} /> Play Game ↗</> : 'Live Site ↗'}
+                </a>
+              )}
+              {selectedCard.linkToCode && (
+                <a
+                  href={selectedCard.linkToCode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => playSfx('ui_click_retro')}
+                  className="vault-btn vault-btn--slate"
+                >
+                  GitHub ↗
+                </a>
+              )}
+              {project?.pypiUrl && (
+                <a
+                  href={project.pypiUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => playSfx('ui_click_retro')}
+                  className="vault-btn vault-btn--slate"
+                >
+                  PyPI ↗
+                </a>
+              )}
             </div>
-            <h3 style={{ color: '#6ee7b7', fontSize: '0.95rem', marginBottom: 8 }}>ARCHITECTURE PIPELINE</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 8, marginBottom: 14 }}>
-              {project.architectureSteps.map((st, idx) => (
-                <div key={st.title} style={{ background: '#151c24', padding: 10, borderRadius: 6, borderLeft: '3px solid #34d399' }}>
-                  <div style={{ fontSize: '0.72rem', color: '#fbbf24' }}>0{idx + 1} · {st.tech}</div>
-                  <div style={{ fontWeight: 700, fontSize: '0.86rem', marginTop: 2 }}>{st.title}</div>
-                  <p style={{ fontSize: '0.78rem', color: '#cbd5e1', marginTop: 3 }}>{st.desc}</p>
-                </div>
-              ))}
-            </div>
-            <p style={{ fontSize: '0.86rem', color: '#a7f3d0', fontStyle: 'italic' }}>
-              <strong>What I learned:</strong> {project.whatILearned}
-            </p>
           </div>
         </div>
       )}
-    </div>
+    </section>
+  );
+};
+
+interface DossierModalProps {
+  card: MemoryCardData;
+  onClose: () => void;
+}
+
+export const DossierModal: React.FC<DossierModalProps> = ({ card, onClose }) => {
+  const [copiedPip, setCopiedPip] = React.useState(false);
+  const project = card.project;
+
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onClose]);
+
+  if (!project) return null;
+  const isGame = project.category === 'GAMES';
+
+  const copyPip = () => {
+    if (!project.pipCommand) return;
+    navigator.clipboard?.writeText(project.pipCommand);
+    setCopiedPip(true);
+    setTimeout(() => setCopiedPip(false), 1800);
+  };
+
+  return createPortal(
+    <div
+      className="vault-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${project.title} Dossier`}
+      onClick={onClose}
+    >
+      <article className="vault-modal" onClick={(e) => e.stopPropagation()}>
+        <header className="vault-modal__header">
+          <div className="vault-modal__head-text">
+            <span className="vault-modal__eyebrow">
+              {project.number} · {project.badge || project.category} · {project.year}
+            </span>
+            <h2>{project.title}</h2>
+          </div>
+          <button type="button" className="vault-modal__close" onClick={onClose} aria-label="Close dossier">
+            <PixelIcon name="close" size={12} /> Close
+          </button>
+        </header>
+
+        <div className="vault-modal__scroll">
+          <p className="vault-modal__subtitle">{project.subtitle}</p>
+
+          <div className="vault-modal__hero">
+            <img
+              src={project.id === 'vighnaharta' ? '/images/vighnaharta_showcase.jpg' : project.image}
+              alt={project.title}
+              style={project.id === 'vighnaharta' ? { objectFit: 'contain', background: '#05080d', maxHeight: 360 } : undefined}
+            />
+          </div>
+
+          <div className="vault-modal__actions">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`vault-btn ${isGame ? 'vault-btn--amber' : 'vault-btn--emerald'}`}
+              >
+                {isGame ? <><PixelIcon name="play" size={12} /> Play Live Game ↗</> : 'Live Site ↗'}
+              </a>
+            )}
+            {project.githubUrl && (
+              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="vault-btn vault-btn--emerald">
+                GitHub ↗
+              </a>
+            )}
+            {project.pypiUrl && (
+              <a href={project.pypiUrl} target="_blank" rel="noopener noreferrer" className="vault-btn vault-btn--amber">
+                PyPI ↗
+              </a>
+            )}
+            {project.pressLinks?.map((pl) => (
+              <a key={pl.url} href={pl.url} target="_blank" rel="noopener noreferrer" className="vault-btn vault-btn--slate">
+                {pl.outlet} ↗
+              </a>
+            ))}
+          </div>
+
+          {project.pipCommand && (
+            <button type="button" onClick={copyPip} className="vault-modal__pip">
+              <span>$ {project.pipCommand}</span>
+              <strong>{copiedPip ? <><PixelIcon name="check" size={12} /> Copied</> : 'Copy'}</strong>
+            </button>
+          )}
+
+          <div className="vault-modal__metrics">
+            {project.metrics.map((m) => (
+              <div key={m.label} className="vault-modal__metric-card">
+                <div className="vault-modal__metric-val">{m.value}</div>
+                <div className="vault-modal__metric-lbl">{m.label}</div>
+                <div className="vault-modal__metric-note">{m.note}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="vault-modal__grid">
+            <div className="vault-modal__box">
+              <h3 style={{ color: '#fbbf24' }}>PROBLEM</h3>
+              <p>{project.problem}</p>
+            </div>
+            <div className="vault-modal__box">
+              <h3 style={{ color: '#60a5fa' }}>WHY IT MATTERS</h3>
+              <p>{project.whyItMatters}</p>
+            </div>
+            <div className="vault-modal__box">
+              <h3 style={{ color: '#6ee7b7' }}>MY CONTRIBUTION</h3>
+              <p>{project.contribution}</p>
+            </div>
+            <div className="vault-modal__box">
+              <h3 style={{ color: '#c4b5fd' }}>KEY INSIGHT</h3>
+              <p>{project.insight}</p>
+            </div>
+          </div>
+
+          <h3 className="vault-modal__section-title">ARCHITECTURE PIPELINE</h3>
+          <div className="vault-modal__pipeline">
+            {project.architectureSteps.map((st, idx) => (
+              <div key={st.title} className="vault-modal__step">
+                <span className="vault-modal__step-num">0{idx + 1} · {st.tech}</span>
+                <strong>{st.title}</strong>
+                <p>{st.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {project.videoUrl && (
+            <div className="vault-modal__video">
+              <iframe src={project.videoUrl} title={project.title} allowFullScreen />
+            </div>
+          )}
+
+          <div className="vault-modal__lesson">
+            <strong>What I Learned:</strong> {project.whatILearned}
+          </div>
+        </div>
+      </article>
+    </div>,
+    document.body
   );
 };
 

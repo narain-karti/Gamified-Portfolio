@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AWARDS, NARAIN_PROFILE } from '@/data/portfolio-data';
+import { PixelIcon } from '@atoms/PixelIcon/PixelIcon';
 
 const GALLERY_ALBUMS = [
   {
@@ -83,7 +84,9 @@ export const AwardsHall: React.FC = () => {
     <div style={{ padding: 16, background: '#0f1419', color: '#e2e8f0', minHeight: '100%', overflowY: 'auto' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
         <div>
-          <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#fde047' }}>🏆 National Awards &amp; Trophy Hall</h2>
+          <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#fde047', display: 'flex', alignItems: 'center', gap: 8 }}>
+            <PixelIcon name="trophy" size={18} /> National Awards &amp; Trophy Hall
+          </h2>
           <p style={{ fontSize: '0.84rem', color: '#94a3b8' }}>5 national/zonal honors · 4 academic distinctions · verified event gallery &amp; press interviews</p>
         </div>
       </div>
@@ -126,7 +129,7 @@ export const AwardsHall: React.FC = () => {
               color: '#e2e8f0',
             }}
           >
-            ★ {ach}
+            <PixelIcon name="star" size={11} /> {ach}
           </span>
         ))}
       </div>

@@ -34,7 +34,7 @@ const CATEGORY_COLORS: Record<WorkProject['category'], string> = {
 const toCard = (p: WorkProject): MemoryCardData => ({
   id: p.id,
   baseId: p.id,
-  title: `${p.category === 'GAMES' ? '🎮 ' : ''}${p.title}`,
+  title: p.title,
   size: p.metrics[0]?.value ?? p.year,
   image: p.image,
   color: CATEGORY_COLORS[p.category] ?? '#34d399',

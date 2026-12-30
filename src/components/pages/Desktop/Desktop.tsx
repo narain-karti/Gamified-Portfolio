@@ -23,7 +23,33 @@ import './Desktop.css';
 
 interface DesktopProps {
   apps?: AppDefinition[];
+  initialAppSlug?: string;
+  onNavigate?: (path: string, replace?: boolean) => void;
 }
+
+const SLUG_TO_APP: Record<string, string> = {
+  readme: APP_IDS.WELCOME,
+  welcome: APP_IDS.WELCOME,
+  projects: APP_IDS.PROJECTS,
+  vault: APP_IDS.PROJECTS,
+  awards: APP_IDS.AWARDS,
+  trophies: APP_IDS.AWARDS,
+  logs: APP_IDS.LOGS,
+  blogs: APP_IDS.LOGS,
+  terminal: APP_IDS.TERMINAL,
+  web: APP_IDS.EXPLORER,
+  browser: APP_IDS.EXPLORER,
+  hairline: APP_IDS.HAIRLINE,
+  resume: APP_IDS.RESUME,
+  cv: APP_IDS.RESUME,
+  chat: APP_IDS.MESSENGER,
+  messenger: APP_IDS.MESSENGER,
+  paint: APP_IDS.PAINT,
+  calc: APP_IDS.CALCULATOR,
+  calculator: APP_IDS.CALCULATOR,
+  camera: APP_IDS.CAMERA,
+  notepad: APP_IDS.NOTEPAD,
+};
 
 const GRID = {
   W: 100,
@@ -32,7 +58,7 @@ const GRID = {
   OFFSET_Y: 10,
 };
 
-export const Desktop: React.FC<DesktopProps> = ({ apps = [] }) => {
+export const Desktop: React.FC<DesktopProps> = ({ apps = [], initialAppSlug, onNavigate }) => {
   const { t } = useTranslation();
   const { windows, openWindow, isCrashed, isShutDown, rebootSystem } = useOS();
 
@@ -90,6 +116,15 @@ export const Desktop: React.FC<DesktopProps> = ({ apps = [] }) => {
     if (onboardingRef.current) return;
     onboardingRef.current = true;
 
+    if (initialAppSlug) {
+      const targetId = SLUG_TO_APP[initialAppSlug.toLowerCase()];
+      const targetApp = apps.find((a) => a.id === targetId);
+      if (targetApp) {
+        setTimeout(() => openWindow(targetApp), 200);
+        return;
+      }
+    }
+
     const hasVisited = localStorage.getItem('narain_os_visited');
     if (!hasVisited) {
       localStorage.setItem('narain_os_visited', 'true');
@@ -97,10 +132,12 @@ export const Desktop: React.FC<DesktopProps> = ({ apps = [] }) => {
       const welcomeApp = apps.find(a => a.id === APP_IDS.WELCOME);
 
       if (welcomeApp) {
-        setTimeout(() => openWindow(welcomeApp), 500);
+        setTimeout(() => openWindow(welcomeApp), 400);
       }
     }
-  }, [apps, openWindow]);
+  }, [apps, openWindow, initialAppSlug]);
+
+  void onNavigate;
 
   const handleOpen = useCallback((id: string) => {
     const item = displayItems.find(i => i.id === id);

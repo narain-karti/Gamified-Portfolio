@@ -1,5 +1,6 @@
 import React from 'react';
 import type { WorldEntityConfig, SpriteAsset } from '@/interfaces/constants';
+import { PixelIcon } from '@atoms/PixelIcon/PixelIcon';
 import { CANVAS_WIDTH, CANVAS_HEIGHT, SPRITES } from '@/interfaces/constants';
 import './WorldEntity.css';
 
@@ -58,7 +59,7 @@ export const WorldEntity: React.FC<WorldEntityProps> = ({
         <div
           className={`world-entity__badge ${isNearby ? 'world-entity__badge--nearby' : ''} ${isDiscovered ? 'world-entity__badge--done' : ''}`}
         >
-          {isNearby ? `[E] ${object.label}` : isDiscovered ? `✓ ${object.label}` : `◆ ${object.label}`}
+          {isNearby ? `[E] ${object.label}` : isDiscovered ? <><PixelIcon name="check" size={9} /> {object.label}</> : <><PixelIcon name="diamond" size={8} /> {object.label}</>}
         </div>
       )}
 

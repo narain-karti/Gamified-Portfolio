@@ -74,7 +74,7 @@ export const AppRegistry: AppDefinition[] = [
     id: APP_IDS.LOGS,
     title: 'Dev Logs',
     icon: iconBook,
-    component: DevLogs,
+    component: () => <DevLogs />,
     defaultSize: { width: 820, height: 580 },
     system: true,
     visibility: { desktop: true, programs: true },

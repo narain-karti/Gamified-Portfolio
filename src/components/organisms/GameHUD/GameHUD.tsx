@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { IconRenderer } from '@atoms/IconRenderer/IconRenderer';
+import { PixelIcon } from '@atoms/PixelIcon/PixelIcon';
 import iconHome from 'pixelarticons/svg/home.svg';
 import iconEye from 'pixelarticons/svg/eye.svg';
 import iconFullscreen from 'pixelarticons/svg/expand.svg';
@@ -95,7 +96,7 @@ export const GameHUD: React.FC<HUDProps> = ({
                         setQuestOpen(false);
                       }}
                     >
-                      <span>{done ? '✓' : node.icon}</span>
+                      <PixelIcon name={done ? 'check' : node.icon} size={14} />
                       <span className="game-hud__quest-label">{node.label}</span>
                       <span className="game-hud__quest-xp">+{node.xp}</span>
                     </button>

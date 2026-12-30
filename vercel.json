@@ -7,7 +7,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|locales/|hairline-.*\\.html|Narain_Karti_Resume\\.pdf|robots\\.txt|sitemap\\.xml|site\\.webmanifest|favicon.*).*)",
+      "source": "/((?!assets/|images/|locales/|hairline-.*\\.html|Narain_Karti_Resume\\.pdf|robots\\.txt|sitemap\\.xml|site\\.webmanifest|favicon.*|apple-touch-icon.*|icon-.*).*)",
       "destination": "/index.html"
     }
   ],

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { NARAIN_PROFILE } from '@/data/portfolio-data';
+import { PixelIcon } from '@atoms/PixelIcon/PixelIcon';
 
 export const ResumeHub: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -30,7 +31,7 @@ export const ResumeHub: React.FC = () => {
             onClick={copyPip}
             style={{ padding: '7px 12px', background: '#090d13', color: '#6ee7b7', border: '1px solid #34d399', borderRadius: 6, fontFamily: 'var(--font-mono)', fontSize: '0.78rem' }}
           >
-            {copied ? '✓ Copied!' : '$ pip install datadoc-cli'}
+            {copied ? <><PixelIcon name="check" size={12} /> Copied!</> : '$ pip install datadoc-cli'}
           </button>
         </div>
       </div>
@@ -39,6 +40,7 @@ export const ResumeHub: React.FC = () => {
         {[
           { label: 'GitHub', sub: '@narain-karti', href: NARAIN_PROFILE.github },
           { label: 'LinkedIn', sub: '/in/narainkarti', href: NARAIN_PROFILE.linkedin },
+          { label: 'Instagram', sub: NARAIN_PROFILE.instagramHandle, href: NARAIN_PROFILE.instagram },
           { label: 'PyPI', sub: 'datadoc-cli', href: NARAIN_PROFILE.pypi },
           { label: 'AxoWeb', sub: 'axoweb.in', href: NARAIN_PROFILE.axowebUrl },
           { label: 'Eduvia', sub: 'Student Cohorts', href: NARAIN_PROFILE.eduviaUrl },

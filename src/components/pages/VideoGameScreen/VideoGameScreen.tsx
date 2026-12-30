@@ -11,7 +11,7 @@ const getRandomColor = () => {
     'var(--blue-700)',
     'var(--blue-900)',
     'var(--dark-500)',
-    'var(--dark-600)'
+    'var(--dark-600)',
   ];
   return variations[Math.floor(Math.random() * variations.length)];
 };
@@ -26,11 +26,13 @@ interface BoxData {
 
 interface VideoGameProps {
   onBack: () => void;
+  initialProjectId?: string;
+  onNavigate?: (path: string, replace?: boolean) => void;
 }
 
 const MemoryCardScreen = React.lazy(() => import('../MemoryCardScreen/MemoryCardScreen'));
 
-const VideoGame: React.FC<VideoGameProps> = ({ onBack }) => {
+const VideoGame: React.FC<VideoGameProps> = ({ onBack, initialProjectId, onNavigate }) => {
   const { t } = useTranslation();
   const { playSfx } = useSound();
   const sceneRef = React.useRef<HTMLDivElement>(null);
@@ -38,7 +40,8 @@ const VideoGame: React.FC<VideoGameProps> = ({ onBack }) => {
   const requestRef = React.useRef<number | undefined>(undefined);
   const angleRef = React.useRef(0);
 
-  const [introFinished, setIntroFinished] = useState(false);
+  // Skip PS2 intro when deep-linking directly to /vault/<project-id>
+  const [introFinished, setIntroFinished] = useState(Boolean(initialProjectId));
 
   const [boxData] = useState<BoxData[]>(() => {
     const data: BoxData[] = [];
@@ -53,55 +56,43 @@ const VideoGame: React.FC<VideoGameProps> = ({ onBack }) => {
   });
 
   React.useEffect(() => {
+    if (introFinished) return;
     playSfx('game_ps2_startup');
 
-    // Play title sound when branding appears (68% of 16s animation = ~10.88s)
     const titleSoundTimer = setTimeout(() => {
       playSfx('game_ps2_title');
-    }, 3200);
+    }, 2200);
 
-    const introDuration = 5200;
-
-    const finishIntro = () => {
+    const timer = setTimeout(() => {
       setIntroFinished(true);
-    };
-
-    const timer = setTimeout(finishIntro, introDuration);
+    }, 3600);
 
     return () => {
       clearTimeout(timer);
       clearTimeout(titleSoundTimer);
     };
-  }, []);
+  }, [introFinished, playSfx]);
 
   const animateRef = React.useRef<(time: number) => void>(null);
 
-  const animate = React.useCallback((time: number) => {
-    if (introFinished) return;
+  const animate = React.useCallback(
+    (time: number) => {
+      if (introFinished) return;
+      const deltaTime = time - (lastTimeRef.current ?? time);
+      lastTimeRef.current = time;
 
-    if (requestRef.current === undefined) {
+      if (document.visibilityState === 'visible' && sceneRef.current) {
+        angleRef.current += 0.25 * (deltaTime / 16.67);
+        const rotateX = 60 + Math.sin(angleRef.current * 0.01) * 10;
+        sceneRef.current.style.transform = `translate(-50%, -50%) rotateX(${rotateX}deg) rotateZ(${angleRef.current}deg)`;
+      }
+
       if (animateRef.current) {
         requestRef.current = requestAnimationFrame(animateRef.current);
       }
-      return;
-    }
-
-    const deltaTime = time - (lastTimeRef.current ?? time);
-    lastTimeRef.current = time;
-
-    if (document.visibilityState === 'visible' && sceneRef.current) {
-      const speed = 0.2 * (deltaTime / 16.67);
-
-      angleRef.current += speed;
-      const rotateX = 60 + Math.sin(angleRef.current * 0.01) * 10;
-      const rotateZ = angleRef.current;
-      sceneRef.current.style.transform = `translate(-50%, -50%) rotateX(${rotateX}deg) rotateZ(${rotateZ}deg)`;
-    }
-
-    if (animateRef.current) {
-      requestRef.current = requestAnimationFrame(animateRef.current);
-    }
-  }, [introFinished]);
+    },
+    [introFinished]
+  );
 
   React.useEffect(() => {
     animateRef.current = animate;
@@ -110,27 +101,34 @@ const VideoGame: React.FC<VideoGameProps> = ({ onBack }) => {
   React.useEffect(() => {
     if (!introFinished) {
       requestRef.current = requestAnimationFrame(animate);
-    } else {
-      if (requestRef.current) cancelAnimationFrame(requestRef.current);
+    } else if (requestRef.current) {
+      cancelAnimationFrame(requestRef.current);
     }
-
     return () => {
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
     };
   }, [animate, introFinished]);
 
   const dynamicStyles = useMemo(() => {
-    return boxData.map((box) => `
+    return boxData
+      .map(
+        (box) => `
       .videogame-box-${box.id} {
         background-color: ${box.color};
       }
-    `).join('');
+    `
+      )
+      .join('');
   }, [boxData]);
 
   if (introFinished) {
     return (
       <Suspense fallback={<div className="videogame-screen__loader" />}>
-        <MemoryCardScreen onBack={onBack} />
+        <MemoryCardScreen
+          onBack={onBack}
+          initialProjectId={initialProjectId}
+          onNavigate={onNavigate}
+        />
       </Suspense>
     );
   }
@@ -146,10 +144,10 @@ const VideoGame: React.FC<VideoGameProps> = ({ onBack }) => {
           bottom: 20,
           right: 24,
           zIndex: 50,
-          padding: '6px 14px',
-          background: 'rgba(9, 13, 19, 0.85)',
+          padding: '7px 14px',
+          background: 'rgba(9, 13, 19, 0.9)',
           color: '#6ee7b7',
-          border: '1px solid #6ee7b7',
+          border: '2px solid #6ee7b7',
           borderRadius: 6,
           fontSize: 13,
           fontWeight: 700,
@@ -158,13 +156,8 @@ const VideoGame: React.FC<VideoGameProps> = ({ onBack }) => {
         Skip Intro →
       </button>
 
-
-
-      {/* Content Overlay */}
       <header className="videogame-content">
-        <p className="videogame-copyright">
-          {t('videogame_copyright')}
-        </p>
+        <p className="videogame-copyright">{t('videogame_copyright')}</p>
         <h1 className="videogame-branding">
           {t('videogame_branding')}
           <span className="videogame-branding-small">®</span>
@@ -174,13 +167,11 @@ const VideoGame: React.FC<VideoGameProps> = ({ onBack }) => {
 
       <div className="videogame-scene" ref={sceneRef}>
         <div className="videogame-nebula" />
-
         <div className="videogame-particles">
           <span className="videogame-particle videogame-particle--red" />
           <span className="videogame-particle videogame-particle--green" />
           <span className="videogame-particle videogame-particle--blue" />
         </div>
-
         {boxData.map((box) => (
           <div
             key={box.id}

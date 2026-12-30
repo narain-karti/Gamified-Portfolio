@@ -92,6 +92,8 @@ export const NARAIN_PROFILE = {
   phone: "+91-9176257316",
   github: "https://github.com/narain-karti",
   linkedin: "https://www.linkedin.com/in/narainkarti/",
+  instagram: "https://www.instagram.com/narain_karti/",
+  instagramHandle: "@narain_karti",
   pypi: "https://pypi.org/project/datadoc-cli/",
   axowebUrl: "https://axoweb.in",
   eduviaUrl: "https://eduvia-topaz.vercel.app",
